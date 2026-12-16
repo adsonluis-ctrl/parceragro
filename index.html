@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcer Agro</title>
+<meta name="claude:search" content="Ambiente de consulta sobre seguro agro com a identidade da Parcer. O corretor busca uma dúvida e lê a resposta, vê onde cotar cada caso, compara produtos de 13 seguradoras, segue o passo a passo do sinistro e consulta o glossário. Base de conhecimento, FAQ e comparador de seguro rural.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>[hidden]{display:none!important}
+:root{
+    --navy:#04163F; --royal:#1D4FE8; --royal-h:#3466F0; --royal-d:#1A3FCF;
+    --sky:#7FB0FF; --ice:#E8EEFC; --soft:#F3F5FA; --text:#0A1B4A; --muted:#5B6785;
+    --line:#E3E8F2; --chip:#DBE6FF; --wa:#25D366;
+    --r-card:20px; --shadow:0 1px 2px rgba(4,22,63,.04),0 8px 24px rgba(4,22,63,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--soft);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ===== Header ===== */
+  header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo img{display:block;height:22px;width:auto}
+  .wordmark{font-weight:600;letter-spacing:.32em;font-size:20px;color:var(--navy)}
+  .wordmark small{display:block;font-size:9px;letter-spacing:.3em;color:var(--royal);font-weight:600;margin-top:2px}
+  .top-right{font-size:13px;color:var(--muted)}
+  .top-right b{color:var(--text);font-weight:600}
+
+  /* ===== Hero ===== */
+  .hero{margin-top:28px;background:var(--navy);border-radius:28px;position:relative;overflow:hidden;color:#fff;padding:44px 48px 48px}
+  .hero-inner{position:relative;z-index:2;max-width:640px}
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.7)}
+  .crumbs a:hover{color:#fff}
+  .crumbs b{color:#fff;font-weight:600}
+  .badge{display:inline-flex;flex-direction:column;margin-top:26px;border:1px solid rgba(127,176,255,.55);border-radius:14px;padding:16px 20px 12px;position:relative}
+  .badge .tag{position:absolute;top:-10px;left:14px;background:var(--royal);font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:3px 10px;border-radius:999px}
+  .badge .name{font-size:28px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+  .badge .name b{font-weight:700;color:var(--sky)}
+  .hero h1{margin-top:26px;font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:-.02em;line-height:1.12}
+  .hero h1 b{font-weight:700;color:var(--sky)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .meta span{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);border-radius:999px;padding:8px 14px}
+  .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky)}
+  .meta b{color:#fff;font-weight:600}
+  /* official bars */
+  .bars{position:absolute;right:0;top:0;bottom:0;width:38%;display:flex;z-index:1;pointer-events:none}
+  .bars i{display:block;height:100%;transform:translateY(100%);animation:barIn .9s cubic-bezier(.2,.8,.2,1) forwards}
+  .bars i:nth-child(1){flex:20;background:var(--royal);animation-delay:.05s}
+  .bars i:nth-child(2){flex:10;background:var(--sky);animation-delay:.15s}
+  .bars i:nth-child(3){flex:13;background:var(--ice);animation-delay:.25s}
+  .bars i:nth-child(4){flex:57;background:var(--royal-d);animation-delay:.35s}
+  .bars::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--navy) 0%,rgba(4,22,63,.55) 45%,rgba(4,22,63,.15) 100%)}
+  @keyframes barIn{to{transform:translateY(0)}}
+
+  /* ===== Sections ===== */
+  section.block{margin-top:44px}
+  .eyebrow{display:flex;align-items:center;gap:14px;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--royal);margin-bottom:16px}
+  .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--chip),transparent)}
+  .card{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);overflow:hidden}
+
+  /* accordion rows */
+  .row{display:flex;align-items:center;gap:16px;width:100%;padding:20px 24px;text-align:left;border-top:1px solid var(--line);transition:background .2s}
+  .card > .acc:first-child .row, .card > .row:first-child{border-top:0}
+  .row:hover{background:#FAFBFE}
+  .ico{width:40px;height:40px;border-radius:12px;background:var(--ice);color:var(--royal);display:grid;place-items:center;flex:none}
+  .ico svg{width:20px;height:20px}
+  .row .lbl{font-weight:600;font-size:16px;flex:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .pill{font-size:11px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--royal);color:#fff;display:inline-flex;align-items:center;gap:6px}
+  .pill::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+  .pill.soft{background:var(--chip);color:var(--royal)}
+  .pill.soft::before{background:var(--royal)}
+  .chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--royal);transition:transform .3s,background .2s}
+  .chev svg{width:16px;height:16px}
+  .acc.open > .row .chev{transform:rotate(180deg);background:var(--ice)}
+  .ext{color:var(--muted);opacity:.7}
+  .ext svg{width:16px;height:16px}
+  .row:hover .ext{color:var(--royal);opacity:1}
+  .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  .acc.open > .panel{grid-template-rows:1fr}
+  .panel > div{overflow:hidden}
+  .panel-in{padding:4px 24px 26px 80px}
+
+  /* steps */
+  .step{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:14px 0 12px}
+  .step .n{width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;letter-spacing:0;font-size:12px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+  .opt.open{border-color:var(--chip);background:#FBFCFF}
+  .opt > .row{padding:14px 18px;border:0}
+  .opt > .row .lbl{font-size:14.5px;font-weight:500}
+  .opt .panel-in{padding:0 18px 18px 18px}
+  .sub{border-top:1px dashed var(--line);padding:14px 0 4px}
+  .sub:first-child{border-top:0;padding-top:4px}
+  .sub h4{font-size:13.5px;font-weight:600;margin-bottom:10px}
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;border-radius:999px;padding:9px 16px;background:var(--royal);color:#fff;transition:background .2s,transform .2s}
+  .btn:hover{background:var(--royal-h);transform:translateY(-1px)}
+  .btn svg{width:14px;height:14px}
+  .btn.ghost{background:#fff;color:var(--royal);border:1px solid var(--chip)}
+  .btn.ghost:hover{background:var(--ice)}
+
+  /* grid cards */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .tile{background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow);padding:26px;min-height:170px;display:flex;flex-direction:column;gap:14px;position:relative;transition:transform .25s,box-shadow .25s;text-align:left}
+  .tile:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(4,22,63,.10)}
+  .tile h3{font-size:17px;font-weight:600;line-height:1.3}
+  .tile p{font-size:13.5px;color:var(--muted)}
+  .tile .go{margin-top:auto;font-size:13px;font-weight:600;color:var(--royal);display:flex;align-items:center;gap:6px}
+  .tile .go svg{width:14px;height:14px}
+  .tile.off{cursor:default}
+  .tile.off:hover{transform:none;box-shadow:var(--shadow)}
+  .tile.off h3,.tile.off p,.tile.off .ico{opacity:.45}
+  .tile.off .pill{position:absolute;top:24px;right:24px}
+
+  /* videos */
+  .vhead{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line)}
+  .vhead .yt{width:30px;height:30px;border-radius:9px;background:var(--royal);display:grid;place-items:center;color:#fff}
+  .vhead .yt svg{width:14px;height:14px}
+  .vhead b{font-size:14.5px;font-weight:600;flex:1}
+  .vhead span{font-size:12.5px;color:var(--muted)}
+  .vrow{display:flex;align-items:center;gap:16px;padding:16px 24px;border-top:1px solid var(--line);transition:background .2s}
+  .vrow:first-of-type{border-top:0}
+  .vrow:hover{background:#FAFBFE}
+  .vrow .num{width:18px;font-size:12px;color:var(--muted);text-align:right}
+  .vrow .play{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--royal);transition:all .2s}
+  .vrow:hover .play{background:var(--royal);color:#fff;border-color:var(--royal)}
+  .vrow .play svg{width:12px;height:12px}
+  .vrow .t{flex:1;font-size:14.5px;font-weight:500}
+
+  .vig{text-align:center;margin:56px 0 0;font-size:17px;font-weight:300;color:var(--text)}
+  .vig b{font-weight:700;color:var(--royal)}
+
+  /* ===== Footer ===== */
+  footer{margin-top:56px;background:var(--navy);color:#fff}
+  footer .wrap{padding-top:52px;padding-bottom:40px}
+  .f-top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .f-top h2{font-size:clamp(26px,3vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+  .f-top h2 b{font-weight:700;color:var(--sky)}
+  .f-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn.wa{background:var(--wa);color:#04163F}
+  .btn.wa:hover{background:#2fe072}
+  .btn.line{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff}
+  .btn.line:hover{background:rgba(255,255,255,.08)}
+  .f-cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding:32px 0;font-size:13.5px;color:rgba(255,255,255,.72)}
+  .f-cols h5{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:12px}
+  .f-cols p{margin-bottom:6px}
+  .f-cols a:hover{color:#fff}
+  .f-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.5)}
+  .f-bottom .wordmark{color:#fff;font-size:16px}
+
+  /* toast + cookie */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;font-size:13.5px;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(4,22,63,.3);transition:all .3s;z-index:60;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .cookie{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(620px,calc(100% - 32px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(4,22,63,.18);padding:18px 20px;display:flex;gap:16px;align-items:center;z-index:50;transition:opacity .3s,transform .3s}
+  .cookie.hide{opacity:0;transform:translate(-50%,20px);pointer-events:none}
+  .cookie .ico{width:36px;height:36px}
+  .cookie p{font-size:13px;color:var(--muted);flex:1}
+  .cookie p a{color:var(--royal);font-weight:600}
+  .cookie .btns{flex:none}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .grid3{grid-template-columns:1fr}
+    .hero{padding:32px 26px 36px;border-radius:22px}
+    .bars{width:30%;opacity:.7}
+    .panel-in{padding:4px 18px 22px 18px}
+    .row{padding:18px}
+    .f-cols{grid-template-columns:1fr}
+    .top-right{display:none}
+    .cookie{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.bars i{transform:none}}
+
+/* ===== Navegação ===== */
+.nav{display:flex;gap:4px}
+.nav a{font-size:14px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:999px;transition:all .2s}
+.nav a:hover{color:var(--royal);background:var(--ice)}
+.nav a.on{color:var(--royal);background:var(--ice);font-weight:600}
+@media (max-width:860px){.nav{display:none}}
+
+/* ===== Index ===== */
+.hero.home{padding:56px 48px 60px}
+.hero.home h1{margin-top:18px;font-size:clamp(32px,4.2vw,52px)}
+.hero.home p.lead{margin-top:18px;font-size:17px;color:rgba(255,255,255,.75);max-width:520px}
+.hero .ey{font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--sky)}
+.lines{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.lines button{font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:#fff;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.lines button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--sky)}
+.lines button:hover{background:rgba(255,255,255,.08)}
+.lines button.on{background:#fff;color:var(--navy);border-color:#fff}
+.lines button.on::before{background:var(--royal)}
+
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-34px;position:relative;z-index:3;padding:0 28px}
+.quick a{background:#fff;border-radius:20px;box-shadow:0 14px 34px rgba(4,22,63,.10);padding:20px;display:flex;gap:14px;align-items:center;transition:transform .25s}
+.quick a:hover{transform:translateY(-3px)}
+.quick b{display:block;font-size:15px;font-weight:600}
+.quick small{font-size:12.5px;color:var(--muted)}
+
+.camp{display:grid;grid-template-columns:1.2fr 1fr;background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.camp .txt{padding:34px 36px;display:flex;flex-direction:column;gap:14px}
+.camp h3{font-size:28px;font-weight:300;letter-spacing:-.02em;line-height:1.15}
+.camp h3 b{font-weight:700;color:var(--royal)}
+.camp p{color:var(--muted);font-size:14.5px}
+.camp .art{background:var(--navy);position:relative;min-height:220px;overflow:hidden}
+.camp .art .bars{width:42%}
+.camp .art .bars::after{background:linear-gradient(90deg,var(--navy) 0%,rgba(4,22,63,.4) 50%,rgba(4,22,63,.1) 100%)}
+.camp .art span{position:absolute;left:28px;bottom:24px;z-index:2;color:#fff;font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.1}
+.camp .art span b{font-weight:700;color:var(--sky)}
+.camp .tags{display:flex;gap:8px;flex-wrap:wrap}
+.camp .tags span{font-size:12px;font-weight:600;color:var(--royal);background:var(--ice);border-radius:999px;padding:5px 12px}
+.camp .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile .line{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--royal)}
+.tile[hidden]{display:none}
+
+.form-tile{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.form-tile:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(4,22,63,.09)}
+.form-tile .hd{display:flex;align-items:center;gap:12px}
+.form-tile h4{font-size:15px;font-weight:600;line-height:1.25}
+.form-tile small{font-size:12px;color:var(--muted)}
+.form-tile .acts{display:flex;gap:8px;margin-top:auto}
+.form-tile .btn{padding:8px 13px;font-size:12.5px}
+.form-tile.off .ico,.form-tile.off h4,.form-tile.off small{opacity:.5}
+.form-tile .pill.soft{align-self:flex-start}
+
+.logo-promo{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--ice);border-radius:24px;overflow:hidden}
+.logo-promo .txt{padding:36px;display:flex;flex-direction:column;gap:14px}
+.logo-promo h3{font-size:28px;font-weight:300;letter-spacing:-.02em;line-height:1.15}
+.logo-promo h3 b{font-weight:700;color:var(--royal)}
+.logo-promo p{color:var(--muted);font-size:14.5px}
+.logo-promo ol{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.logo-promo li{display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:500}
+.logo-promo li span{width:26px;height:26px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.mock{display:grid;place-items:center;padding:30px}
+.mock .post{width:240px;aspect-ratio:4/5;background:var(--navy);border-radius:16px;box-shadow:0 20px 40px rgba(4,22,63,.25);position:relative;overflow:hidden;color:#fff;padding:22px;display:flex;flex-direction:column}
+.mock .post .e{font-size:8px;letter-spacing:.3em;font-weight:700;color:var(--sky)}
+.mock .post .t{font-size:21px;font-weight:300;line-height:1.1;margin-top:10px;letter-spacing:-.02em}
+.mock .post .t b{font-weight:700;color:var(--sky)}
+.mock .post .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:12px}
+.mock .post .ft img{height:8px}
+.mock .post .yl{border:1.5px dashed var(--sky);border-radius:8px;font-size:8.5px;font-weight:600;color:var(--sky);padding:6px 9px}
+.mock .post .pb{position:absolute;right:-30px;top:60px;width:120px;height:120px;border-radius:0 0 0 120px;background:var(--royal);opacity:.5}
+
+@media (max-width:980px){.quick,.grid4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .quick{grid-template-columns:1fr;padding:0;margin-top:16px}
+  .grid4{grid-template-columns:1fr}
+  .camp,.logo-promo{grid-template-columns:1fr}
+  .hero.home{padding:36px 26px 40px}
+}
+
+/* ===== Formulário (cliente final) ===== */
+body.form-page{background:var(--soft)}
+.cobrand{display:flex;align-items:center;gap:14px}
+.cobrand .cor{display:flex;align-items:center;gap:10px;padding-right:14px;border-right:1px solid var(--line)}
+.cobrand .cor .av{width:34px;height:34px;border-radius:10px;background:var(--ice);color:var(--royal);display:grid;place-items:center;font-weight:700;font-size:13px}
+.cobrand .cor small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cobrand .cor b{font-size:14px;font-weight:600}
+.cobrand img{height:14px}
+.f-wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+.f-hero{background:var(--navy);color:#fff;border-radius:26px;padding:36px 36px 40px;margin-top:24px;position:relative;overflow:hidden}
+.f-hero .bars{width:30%}
+.f-hero > *:not(.bars){position:relative;z-index:2}
+.f-hero h1{font-size:clamp(26px,4vw,36px);font-weight:300;letter-spacing:-.02em;line-height:1.12;margin-top:12px;max-width:440px}
+.f-hero h1 b{font-weight:700;color:var(--sky)}
+.f-hero p{margin-top:12px;color:rgba(255,255,255,.75);font-size:15px;max-width:440px}
+.f-hero .meta span::before{background:var(--sky)}
+.progress{display:flex;gap:6px;margin:28px 0 8px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress i.on{background:var(--royal)}
+.stepinfo{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:16px}
+.stepinfo b{color:var(--royal);font-weight:600}
+.fs{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:30px;display:none;animation:fsIn .4s ease}
+.fs.on{display:block}
+@keyframes fsIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fs h2{font-size:24px;font-weight:300;letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.fs h2 b{font-weight:700;color:var(--royal)}
+.fs .hint{font-size:14px;color:var(--muted);margin-bottom:22px}
+.fg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 14px}
+.f{display:flex;flex-direction:column;gap:7px;grid-column:span 6}
+.f.s3{grid-column:span 3}.f.s2{grid-column:span 2}.f.s4{grid-column:span 4}
+.f label,.f .lb{font-size:13px;font-weight:600;color:var(--text)}
+.f label i,.f .lb i{color:var(--royal);font-style:normal}
+.f input,.f select{font:inherit;font-size:15px;color:var(--text);background:var(--soft);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;outline:none;transition:border .2s,background .2s;width:100%}
+.f input:focus,.f select:focus{border-color:var(--royal);background:#fff}
+.f.err input,.f.err select{border-color:#D93B3B;background:#fff}
+.f .em{font-size:12px;color:#D93B3B;display:none}
+.f.err .em{display:block}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:all .2s}
+.seg span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);transition:all .2s;box-sizing:border-box}
+.seg input:checked + span{border-color:var(--royal);background:var(--ice);color:var(--royal)}
+.seg input:checked + span::before{border:4px solid var(--royal)}
+.seg input:focus-visible + span{outline:2px solid var(--sky);outline-offset:2px}
+.f.err .seg span{border-color:#F0B4B4}
+.f-acts{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.f-acts .btn{padding:13px 22px;font-size:14.5px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--muted);background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:8px;cursor:pointer}
+.consent input{margin-top:3px;accent-color:var(--royal);width:16px;height:16px;flex:none}
+.review{display:flex;flex-direction:column;gap:18px}
+.review .grp h5{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--royal);margin-bottom:8px}
+.review dl{display:grid;grid-template-columns:1fr 1.3fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.review dt,.review dd{padding:10px 14px;font-size:13.5px;border-top:1px solid var(--line)}
+.review dt{color:var(--muted)}
+.review dd{font-weight:500}
+.review dt:nth-of-type(1),.review dd:nth-of-type(1){border-top:0}
+.review .edit{font-size:12.5px;font-weight:600;color:var(--royal);float:right;letter-spacing:0;text-transform:none}
+.done{text-align:center;padding:24px 8px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--royal);color:#fff;display:grid;place-items:center;margin:0 auto 18px}
+.done .ok svg{width:30px;height:30px}
+.done .btns{justify-content:center;margin-top:20px}
+.secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:22px}
+.secure svg{width:14px;height:14px;color:var(--royal)}
+.f-foot{text-align:center;padding:30px 20px 40px;font-size:12.5px;color:var(--muted)}
+.f-foot img{height:12px;margin:0 auto 10px;display:block;opacity:.9}
+@media (max-width:640px){
+  .f.s3,.f.s2,.f.s4{grid-column:span 6}
+  .fs{padding:22px 18px}
+  .f-hero{padding:28px 22px 32px}
+  .f-acts .btn{flex:1;justify-content:center}
+  .cobrand .cor b{font-size:13px}
+}
+
+:root{color-scheme:light}
+body{overflow-x:clip;font-size:16px}
+html{scroll-padding-top:90px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+*{min-width:0}
+header.top .wrap{gap:16px}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
+.logo span{font-size:13px;font-weight:600;color:var(--royal);border-left:1px solid var(--line);padding-left:12px}
+.nav a{min-height:40px;display:flex;align-items:center;white-space:nowrap}
+.hero.home{padding:48px 48px 44px}
+.hero.home .hero-inner{max-width:720px}
+.hero.home h1{margin:0;font-size:clamp(30px,4vw,46px)}
+.busca{position:relative;margin-top:26px}
+.busca input{width:100%;font:inherit;font-size:17px;color:var(--text);background:#fff;border:0;border-radius:999px;padding:17px 56px 17px 54px;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.busca input::-webkit-search-cancel-button{display:none}
+.busca svg{position:absolute;left:21px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--royal)}
+.busca button{position:absolute;right:7px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;color:var(--muted);display:grid;place-items:center}
+.busca button:hover{background:var(--ice);color:var(--royal)}
+.busca button svg{position:static;margin:0;width:16px;height:16px;color:inherit}
+.lines{margin-top:18px}
+.lines button{min-height:44px;font-weight:500}
+.view{margin-top:36px}
+.vt{font-size:clamp(24px,3vw,32px);font-weight:300;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.vt b{font-weight:700;color:var(--royal)}
+.vs{color:var(--muted);margin-bottom:20px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--chip);color:var(--text);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{background:var(--ice)}
+.chip[aria-pressed=true]{background:var(--royal);border-color:var(--royal);color:#fff;font-weight:600}
+.chip:disabled{opacity:.4;cursor:default}
+.acc .row .lbl{display:block;font-size:15.5px;line-height:1.4}
+.acc .row small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.panel-in{padding:2px 24px 24px 80px}
+.panel-in p{max-width:70ch}
+.acc:not(.open)>.panel{visibility:hidden}
+mark{background:var(--chip);color:inherit;border-radius:4px;padding:0 2px}
+.sec{font-size:14px;font-weight:600;color:var(--muted);margin:26px 0 10px}
+.ficha{display:grid;grid-template-columns:150px minmax(0,1fr);gap:9px 18px;font-size:14.5px;margin:0}
+.ficha dt{color:var(--muted)}.ficha dd{margin:0}
+.aten{margin-top:16px;background:var(--ice);border-radius:14px;padding:14px 18px;font-size:14.5px}
+.aten b{display:block;margin-bottom:4px}.aten ul{padding-left:18px}.aten li{margin:4px 0}
+.fonte{margin-top:14px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.lnk{color:var(--royal);font-weight:600;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.lnk:hover{text-decoration:underline}
+.caso{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.box{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:26px}
+.box h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.ordem{list-style:none;display:grid;gap:8px}
+.ordem button{width:100%;text-align:left;display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px}
+.ordem button:hover{background:var(--ice);border-color:var(--chip)}
+.ordem b{flex:1;font-weight:600}.ordem span{font-size:13px;color:var(--muted)}
+.perg{list-style:none;display:grid;gap:2px}
+.perg label{display:flex;gap:12px;padding:9px 0;cursor:pointer;font-size:15px}
+.perg input{width:20px;height:20px;accent-color:var(--royal);flex:none;margin-top:1px}
+.perg input:checked+span{color:var(--muted);text-decoration:line-through}
+.nota{background:var(--navy);color:#fff;border-radius:16px;padding:16px 20px;font-size:15px;margin-bottom:16px}
+.btn{min-height:44px;font-size:14px}
+.scroll{overflow-x:auto}
+.cmp{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:14px 18px;border-top:1px solid var(--line);min-width:210px}
+.cmp tr>*:first-child{min-width:130px;width:150px;color:var(--muted);font-weight:500}
+.cmp thead th{border-top:0;background:var(--navy);color:#fff;font-weight:600;font-size:15px}
+.cmp thead small{display:block;font-weight:400;color:var(--sky);font-size:13px}
+.cmp ul{padding-left:16px}.cmp li{margin-bottom:5px}
+.seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{min-height:0;gap:10px;padding:22px 24px}
+.tile h3{font-size:19px}.tile p{font-size:14.5px}
+.barra{height:6px;border-radius:6px;background:var(--ice);overflow:hidden}.barra i{display:block;height:100%;background:var(--royal)}
+.psr{font-size:13px;color:var(--muted);margin-top:auto;display:grid;gap:6px}
+.psr b{color:var(--text)}
+.passos{list-style:none;display:grid;gap:0}
+.passos li{display:flex;gap:18px;padding:18px 24px;border-top:1px solid var(--line)}
+.passos li:first-child{border-top:0}
+.passos i{width:34px;height:34px;border-radius:50%;background:var(--royal);color:#fff;font-style:normal;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.passos b{font-weight:600}.passos p{color:var(--muted);font-size:14.5px}
+.glos{columns:2;column-gap:40px}.glos div{break-inside:avoid;padding:11px 0;border-bottom:1px solid var(--line)}
+.glos dt{font-weight:600}.glos dd{color:var(--muted);font-size:14.5px;margin:0}
+.vazio{text-align:center;padding:40px 24px}.vazio p{color:var(--muted);margin:6px auto 18px;max-width:52ch}
+footer .wrap{padding:34px 24px}
+footer p{font-size:14px;color:rgba(255,255,255,.75);max-width:80ch}
+footer .f-bottom{margin-top:22px;font-size:13px;color:rgba(255,255,255,.7)}
+@media(max-width:860px){
+ header.top .wrap{height:auto;flex-wrap:wrap;padding-top:14px;gap:8px}
+ .nav{display:flex;overflow-x:auto;width:100%;padding-bottom:8px;scrollbar-width:none}
+ .wrap{padding:0 16px}
+ .hero{margin-top:16px}.hero.home{padding:30px 20px 28px}
+ .caso,.seg2{grid-template-columns:minmax(0,1fr)}
+ .glos{columns:1}.ficha{grid-template-columns:minmax(0,1fr);gap:2px}.ficha dd{margin-bottom:10px}
+ .panel-in{padding:2px 18px 20px}.row .ico{display:none}.passos li{padding:16px 18px}
+ .box{padding:20px}
+}
+
+.nav a{flex:none}
+@media(max-width:860px){.desl{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px}.desl .chip{flex:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="logo"><img src="data:image/png;base64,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" alt="PARCER"><span>Agro</span></div>
+<nav class="nav" aria-label="Seções"><a href="#inicio">Dúvidas</a><a href="#cotar">Onde cotar</a><a href="#comparar">Comparar</a><a href="#seguradoras">Seguradoras</a><a href="#sinistro">Sinistro</a><a href="#glossario">Glossário</a></nav></div></header>
+<main class="wrap">
+<div id="v-inicio"><div class="hero home"><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-inner">
+<h1>Qual é a sua dúvida <b>sobre seguro agro?</b></h1>
+<div class="busca" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" aria-label="Buscar dúvida, produto ou seguradora" placeholder="Busque por seca, trator, Allianz..."><button id="limpar" aria-label="Limpar busca" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="lines"><button data-ex="Seca está coberta?">Seca está coberta?</button><button data-ex="Roubo de trator">Roubo de trator</button><button data-ex="O que é rateio">O que é rateio</button><button data-ex="Granizo em uva">Granizo em uva</button><button data-ex="Prazo de aviso">Prazo de aviso</button></div></div></div>
+<section class="view" id="res"></section></div>
+<section class="view" id="v-cotar" hidden></section><section class="view" id="v-comparar" hidden></section><section class="view" id="v-seguradoras" hidden></section><section class="view" id="v-sinistro" hidden></section><section class="view" id="v-glossario" hidden></section>
+</main>
+<footer><div class="wrap"><p>Material de estudo, reunido em 16/12/2026 a partir de condições gerais e documentos públicos. Algumas versões são antigas. Antes de vender ou orientar um sinistro, confira a versão citada na apólice e confirme com a seguradora.</p><div class="f-bottom"><span>Uso interno Parcer</span><img src="data:image/png;base64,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" alt="PARCER" style="height:14px"></div></div></footer>
+<div class="toast" role="status"></div>
+<script>const G='https://www.gov.br/agricultura/pt-br/assuntos/riscos-seguro/seguro-rural/',D=G+'documentos-seguro-rural/',AZ='https://www.allianz.com.br/content/dam/onemarketing/iberolatam/allianz-br/doc-para-links/',TK='https://www.tokiomarine.com.br/wp-content/uploads/';
+const TIPOS={maq:'Máquinas e patrimônio',safra:'Safra',fruta:'Frutas e hortaliças',flor:'Floresta',pec:'Pecuário'};
+// s seguradora, n produto, t tipo, v versão, l leitura, c cobre, a adicionais, x não cobre, r rateio, k carência, f fórmula, p pagamento, w atenção, u link
+const PROD=[
+{s:'Allianz',n:'Equipamentos Agrícolas (penhor)',t:'maq',v:'Dez/2025',l:'Completa',c:'Acidente de causa externa.',a:'Roubo e furto, danos elétricos, aluguel, viagem de entrega até 250 km, proximidade de água, responsabilidade civil e acidentes pessoais do operador.',x:'Equipamento florestal, transformador, gerador e bem em viagem de entrega antes da posse.',r:'Risco total: há rateio se o valor atual passar do limite contratado (cl. 13.2).',p:'30 dias para decidir e mais 30 para pagar.',w:['Roubo e furto não estão na básica.','Aluguel tem carência de 5 dias.','No plurianual, o limite pode cair até 20% a partir do segundo ano.'],u:AZ+'CGEquipamentosAgricolas_1225.pdf'},
+{s:'Allianz',n:'Equipamentos Agrícolas (benfeitorias)',t:'maq',v:'Dez/2025',l:'Quase completa',c:'Acidente de causa externa, para bem não financiado.',a:'Roubo e furto, danos elétricos, aluguel, viagem de entrega até 250 km, proximidade de água e responsabilidade civil.',x:'Equipamento florestal, transformador, gerador, danos morais e poluição.',r:'Sem rateio se o valor declarado for ao menos 50% do apurado (cl. 13.4).',p:'30 dias para decidir e mais 30 para pagar.',w:['Roubo e furto não estão na básica.'],u:AZ+'CG_Equipamentos_Agricolas_Benfeitorias%20Rurais_122025.pdf'},
+{s:'AXA',n:'Equipamentos (Riscos Diversos)',t:'maq',v:'Dez/2025',l:'Parcial',c:'Danos de causa externa, com ou sem roubo, conforme a básica escolhida.',a:'Danos elétricos, proximidade de água, aluguel, viagem de entrega, piloto automático e GPS, vidros e subtração sem vestígio.',x:'Veículo licenciado para via pública, software, bem desmontado ou em desuso.',r:'Há rateio sempre que o valor declarado for menor que o real (cl. 10.3).',p:'Até 30 dias após cumpridas as exigências.',w:['O trecho lido não cita máquina agrícola. Confirme com a AXA qual documento rege o agro.','A central de ajuda da AXA separa penhor rural (compra com BNDES) de benfeitorias (demais casos).'],u:'https://axa.com.br/minio/cms/CG_RD_EQUIPAMENTOS_15414_901605_2014_39_20251210_fbc0f0de30.pdf'},
+{s:'Essor',n:'Penhor Rural',t:'maq',v:'Abr/2020',l:'Completa',c:'Incêndio, colisão, queda, raio, explosão, roubo com arrombamento, enchente, vendaval e granizo.',a:'Danos elétricos, aluguel e responsabilidade civil.',x:'Furto simples (salvo cláusula particular), roubo de peças isoladas, operador menor de 18 anos ou sem habilitação.',r:'Há rateio se o limite for menor que 80% do valor apurado (cl. 33).',p:'Até 30 dias após os documentos.',w:['Em dano parcial, não desconta depreciação (cl. 15.2.4).','Havendo mais de uma participação do cliente, vale a maior.'],u:'https://www.essor.com.br/wp-content/uploads/condicoes_gerais_penhor_rural_06_04_2020.pdf'},
+{s:'Essor',n:'Benfeitorias',t:'maq',v:'Jun/2020',l:'Quase completa',c:'Máquinas e implementos não financiados nem dados em garantia.',a:'Aluguel e responsabilidade civil.',x:'Bem financiado, veículo licenciado, software, desgaste e sobrecarga.',r:'Há rateio quando o valor segurado é menor que o real. Percentual não localizado.',p:'30 dias após cumpridas as exigências.',w:['A participação do cliente não se aplica na indenização integral.'],u:'https://www.essor.com.br/wp-content/uploads/condicoes_gerais_seguro_benfeitorias_20_06_2020.pdf'},
+{s:'HDI',n:'Penhor Rural e Benfeitorias',t:'maq',v:'Notícia de 2023',l:'Sem documento',c:'Máquinas e equipamentos agrícolas, financiados (penhor) ou não (benfeitorias).',a:'Danos elétricos, vidros da cabine, responsabilidade civil, obstáculo no solo, furto simples, aluguel, transporte e proximidade de água.',x:'Não consultado.',r:'Não consultado.',p:'Não consultado.',w:['As condições gerais ainda não foram encontradas. Baixe no portal do corretor.','Nenhum produto de safra encontrado.'],u:'https://cqcs.com.br/noticia/hdi-possui-coberturas-que-podem-ajudar-produtores-rurais/'},
+{s:'Mapfre',n:'Multirrisco Rural',t:'maq',v:'Versão 1.7',l:'Quase completa',c:'Benfeitorias: incêndio, raio e explosão. Máquinas: acidente, roubo com arrombamento, incêndio e vendaval acima de 54 km/h.',a:'Vendaval, alagamento, danos elétricos, roubo, furto simples, vidros, aluguel, lucros cessantes e responsabilidade civil (fuga de animais, turismo rural, máquinas, empregador).',x:'Animais, plantações, pastagens, produto ao ar livre (silo bolsa é exceção) e equipamento com mais de 30 anos sem contratação específica.',r:'Risco relativo em incêndio, acidente e roubo. Rateio parcial é opcional, com prêmio 5% a 30% maior (cl. 17).',p:'De 30 a 120 dias após o último documento.',w:['Franquia e participação do cliente são descontos separados e podem se somar.','Aluguel: até 6 meses, no máximo um sexto do limite por mês.','Fuga de animais exclui falha no cercamento.'],u:'https://www.mapfre.com.br/media/cc_multirrisco-rural_v1-7_f.pdf'},
+{s:'Mapfre',n:'Penhor Rural',t:'maq',v:'Versão 1.2',l:'Parcial',c:'Benfeitorias, máquinas e mercadorias em garantia de crédito rural.',a:'Furto simples, danos elétricos, vidros, aluguel, vendaval, alagamento e roubo em benfeitorias.',x:'Animais, terras, pastagens, plantações, bens de terceiros e equipamento com mais de 30 anos.',r:'Risco relativo como regra (cl. 7.1).',p:'Não localizado na parte lida.',w:['Venda ou transferência do bem: avisar em até 30 dias.','Penhor ou mudança no bem: avisar em 8 dias.'],u:'https://www.mapfre.com.br/media/cc-penhor-rural_SEM-FESR_v1-2_f.pdf'},
+{s:'Porto',n:'Penhor Rural',t:'maq',v:'Mar/2018',l:'Completa',c:'Incêndio, raio, explosão, impacto de veículos e acidente de causa externa.',a:'Subtração do bem, danos elétricos, responsabilidade civil, aluguel, vidros e proximidade de água.',x:'Bem de terceiro, máquina desmontada, animais, lavouras, operação sobre ou dentro da água.',r:'Há rateio se o limite for menor que 80% do valor apurado (cl. 15.3).',p:'Até 30 dias após os documentos.',w:['Subtração (roubo) é adicional.','Aluguel por no máximo 3 meses.','Operador sem habilitação ou sob álcool perde o direito.'],u:'https://www.portoseguro.com.br/NovoInstitucional/static_files/CGs/agronegocios/Penhor%20Rural.pdf'},
+{s:'Sombrero',n:'Máquinas, Benfeitorias e Penhor Rural',t:'maq',v:'Site da seguradora',l:'Só divulgação',c:'Tratores, pulverizadores, colheitadeiras, implementos e equipamentos estacionários ou portáteis.',a:'Não consultado.',x:'Não consultado.',r:'Não consultado.',p:'Não consultado.',w:['Produto confirmado no site, mas as condições gerais não foram lidas.'],u:'https://sombreroseguros.com.br/tudo-sobre-os-seguros-de-maquinas-e-benfeitorias-rurais-e-de-penhor-rural/'},
+{s:'Sompo',n:'Penhor Rural',t:'maq',v:'Mar/2026',l:'Completa',c:'Colisão, capotagem, incêndio, explosão, raio, roubo e furto total, vidros da cabine, transporte e vendaval acima de 54 km/h.',a:'Danos elétricos e aluguel.',x:'Tráfego em via pública, má conservação, operação na água, equipamento emprestado ou arrendado sem aviso.',r:'No risco relativo, há rateio se o declarado for menor que 80% do apurado (cl. 5.1.3).',p:'30 dias para decidir e mais 30 para pagar.',w:['Básica já traz roubo, furto total e vidros.','Idade da máquina declarada errada reduz a indenização.','Operar a menos de 30 metros de rio, lago ou represa exige informar.'],u:'https://sompo.com.br/documents/d/guest/cc-penhor-rural-v1-5-2026-versao-comerc'},
+{s:'Swiss Re',n:'Máquinas Agrícolas',t:'maq',v:'Notícia de 2020',l:'Sem documento',c:'Linha de máquinas agrícolas citada pela empresa em 2020.',a:'Não consultado.',x:'Não consultado.',r:'Não consultado.',p:'Não consultado.',w:['Confirme se o produto continua ativo.'],u:'https://revistaapolice.com.br/2020/09/swiss-re-corporate-solutions-avanca-no-segmento-de-agronegocios/'},
+{s:'Tokio Marine',n:'Agro Fazendas (penhor)',t:'maq',v:'Dez/2025',l:'Quase completa',c:'Equipamentos (acidente, roubo ou furto total com vestígios, incêndio, raio) e a fazenda (construções, moradia, silos, placas solares e mercadorias).',a:'Danos elétricos, furto simples, vidros, transporte, aluguel, obstáculo no solo, vendaval, alagamento, lucros cessantes e responsabilidade civil.',x:'Pneu ou vidro danificado isoladamente, furto por funcionário, equipamento em demonstração.',r:'Há rateio se o declarado for menor que 90% do apurado.',p:'30 dias para decidir e mais 30 para pagar.',w:['O texto se contradiz: a cl. 1.1 exclui bem em garantia de crédito rural e a 12.2 diz que cobre justamente esse bem. Peça a posição por escrito.','Grãos estocados: fermentação só com umidade de até 13% e termometria.','Aluguel: até 6 meses, um sexto do limite por mês.'],u:TK+'2025/12/202512-PENHOR-RURAL-SEM-FESR-15414622040202317-CG.pdf'},
+{s:'Tokio Marine',n:'Benfeitorias',t:'maq',v:'Out/2022',l:'Completa',c:'Máquinas: incêndio, raio, colisão, capotagem e roubo ou furto total com vestígios. Benfeitorias: incêndio, raio, explosão e impacto de veículos.',a:'Danos elétricos, obstáculo no solo, água, furto simples, vidros, transporte, aluguel e prestação de serviços.',x:'Plantações, notebooks, veículos licenciados e área a menos de 50 m de água com desnível menor que 3 m (alagamento).',r:'Há rateio se o declarado for menor que 90% do apurado (cl. 22.4).',p:'Até 30 dias após os documentos.',w:['Colheitadeira: a cláusula de incêndio exige limpeza a cada 6 horas e sistema funcionando.','Rastreador desligado pode tirar o direito.','Via pública só entre frentes de trabalho, até 30 km.'],u:TK+'2024/05/Benfeitoria-agro-condicoes-gerais-202210.pdf'},
+
+{s:'Allianz',n:'Custeio Agrícola',t:'safra',v:'Dez/2025',l:'Completa',c:'Incêndio, raio, ventos fortes, granizo, geada, chuva excessiva e inundação.',a:'Seca, não germinação e qualidade de grãos.',x:'Solo tipo 1, cultivo consorciado, pragas, plantio fora do ZARC, terras indígenas e áreas embargadas.',seca:'Adicional',k:'6 dias, prorrogáveis até o estádio V2 em mais de 75% da área.',f:'(segurada − colhida) ÷ segurada × custo × área − franquia',p:'30 dias para decidir e mais 30 para pagar.',w:['Cliente precisa comprovar 85% do custo com nota fiscal.','Perda total paga 30% até 30 dias, 60% de 31 a 120 e 100% depois.','Aviso em 8 dias corridos. Seca e chuva excessiva: 5 dias após o fim do período.'],u:AZ+'ALLIANZ_CUSTEIO_AGR%C3%8DCOLA_%20SEMFESR_Dez25.pdf'},
+{s:'Allianz',n:'Produtividade Agrícola',t:'safra',v:'Sem data (processo de 2007)',l:'Completa',c:'Incêndio, ventos fortes, granizo, geada e chuva excessiva.',a:'Seca, inundação e não germinação (até 40% do limite).',x:'Cultura consorciada ou intercalar e lavoura fora do zoneamento.',seca:'Adicional',k:'6 dias, prorrogáveis até 15 cm em mais de 75% da área.',f:'(segurada − colhida) × área × preço − franquia',p:'Até 30 dias após os documentos.',w:['Perda total não tem franquia.'],u:D+'15414_002759_2007-17.pdf'},
+{s:'Essor',n:'Agrícola Grãos',t:'safra',v:'Sem data (processo de 2012)',l:'Quase completa',c:'Granizo, geada, excesso de chuva, ventos, estiagem, inundação, incêndio e tromba d\'água, conforme contratado.',a:'Replantio.',x:'Pragas, doenças, queda de preço e qualidade do produto.',seca:'Conferir se foi contratada',k:'2 dias; 15 para geada e estiagem. Pode se estender até 70% das plantas atingirem o estádio.',f:'(garantida − obtida) ÷ garantida × limite',p:'Até 30 dias após os documentos.',w:['Multirrisco para soja, milho, trigo, arroz, cevada e feijão.','Incêndio sem registro no Corpo de Bombeiros perde o direito.','Usa a média dos últimos 5 anos do cliente ou, sem histórico, a do IBGE.'],u:D+'15414_004511_2012-58.pdf'},
+{s:'Essor',n:'Agrícola Custeio',t:'safra',v:'2018',l:'Completa',c:'Granizo, geada, chuva, ventos, estiagem, inundação, incêndio, raio e temperatura, conforme contratado.',a:'Replantio, menos por estiagem.',x:'Área de primeiro plantio, pós-pastagem ou mata e perda de qualidade.',seca:'Conferir se foi contratada',k:'10 dias; 15 para geada e estiagem.',f:'(garantida − obtida) ÷ garantida × limite × % de despesas − franquia',p:'Até 30 dias após os documentos.',w:['Grãos, algodão, cana e café.','Até 15% do limite dispensa nota fiscal.','Depois do fim da colheita, não se aceita novo aviso.','O documento não traz o nome da seguradora: a atribuição à Essor é dedução.'],u:D+'15414.900127201873.pdf'},
+{s:'Mapfre',n:'Custeio Agrícola',t:'safra',v:'Versão 1.3',l:'Quase completa',c:'Incêndio, raio, tromba d\'água, ventos, granizo, chuva excessiva, seca e geada.',a:'Não emergência/replantio e proteção da atividade rural.',x:'Primeiro ano pós-pastagem, mata ou cerrado; cultura consorciada; seca em propriedade com mais de 70% de solo tipo 1.',seca:'Já vem na básica',k:'6 dias, prorrogáveis até 15 cm em mais de 70% da área. Cana não tem carência.',f:'(garantida − obtida) ÷ garantida × área × custeio por hectare',p:'Até 30 dias após os documentos.',w:['Nível de cobertura até 85%.','Qualidade só para soja.','Venda, penhor ou mudança de área: avisar em 8 dias.'],u:'https://www.mapfre.com.br/media/condicoes-gerais-custeio-V13.pdf'},
+{s:'Sancor',n:'Agrícola Grãos',t:'safra',v:'Dez/2017',l:'Quase completa',c:'Granizo, geada, chuva excessiva, ventos a partir de 54 km/h, seca, incêndio, raio e inundação imprevista, conforme a cobertura.',a:'Replantio (até 75% do limite), qualidade de trigo e cevada, salvamento.',x:'Pragas, lucro cessante, queda de cotação e seca por quebra da irrigação.',seca:'Conferir se foi contratada',k:'3 dias; 15 para geada e seca.',f:'(segurada − obtida) ÷ segurada × limite',p:'Até 30 dias após os documentos.',w:['Café tem condições próprias, inclusive para quebra da safra seguinte.','Cana: só incêndio, e termina 30 dias antes da colheita.','Replantio exige 4 hectares afetados ou mais.'],u:D+'15414.901493201769.pdf'},
+{s:'Sancor',n:'Granizo',t:'safra',v:'Sem data (processo de 2013)',l:'Parcial',c:'Granizo.',a:'Geada e replantio, só para grãos e algodão.',x:'Seca, ventos, chuva, inundação e incêndio sem adicional; primeiro ou segundo ano após cerrado, mata ou pastagem.',seca:'Não cobre',k:'3 dias.',f:'% de dano × limite × área atingida ÷ área segurada − franquia',p:'Até 30 dias após os documentos.',w:['Perda total não tem franquia.'],u:D+'15414_900039_2013-67.pdf'},
+{s:'Sombrero',n:'Custeio Agrícola',t:'safra',v:'Sem data (processo de 2021)',l:'Completa',c:'Incêndio, raio, tromba d\'água, ventos, granizo, chuva excessiva, estiagem, geada e variação de temperatura.',a:'Reembolso de plantio por chuva, tromba d\'água e granizo.',x:'Área com mais de 50% de solo arenoso, recém-desmatada ou de pastagem; pragas; consórcio, menos milho com braquiária.',seca:'Já vem na básica',k:'Começa com a 2ª folha ou o 1º trifólio em 70% da unidade.',f:'Limite × percentual de perda',p:'Até 30 dias após os documentos.',w:['Não tem cláusula de franquia.','Cliente tem 48 horas úteis para contestar o laudo.','Replantio não vale para amendoim, fava e feijão.'],u:G+'produtos-de-seguro-rural-1/graos/sombrero/cg-custeio-agricola'},
+{s:'Sompo',n:'Agrícola Produtividade',t:'safra',v:'2019',l:'Completa',c:'Incêndio, tromba d\'água, chuva, geada, granizo, ventos, temperatura, seca e inundação.',a:'Não germinação, com carência de 6 dias.',x:'Mata, pastagem ou cerrado no primeiro e segundo ano; cultura consorciada; seca em lavoura irrigada.',seca:'Já vem na básica',k:'6 dias ou até 15 cm em mais de 75% da área, o que demorar mais.',f:'(garantida − obtida) ÷ garantida × valor segurado − salvados − franquia',p:'Até 30 dias após os documentos.',w:['Exige segurar toda a área plantada da cultura.','Perda total não tem franquia.'],u:D+'15414.900967_201836.pdf'},
+{s:'Swiss Re',n:'Multirrisco',t:'safra',v:'Sem data (processo de 2005)',l:'Parcial',c:'Granizo, seca, geada, ventos, tromba d\'água, chuva, inundação, temperatura, raio e incêndio.',a:'Replantio, até 25% do limite.',x:'Pragas, qualidade, variação de preço e lucro cessante.',seca:'Já vem na básica',k:'Mais de 60% das plantas acima de 15 cm (verão) ou 10 cm (inverno).',f:'(garantida − obtida) × preço × área',p:'Até 30 dias após os documentos.',w:['Laudo sem assinatura em 48 horas vale como concordância.','Se o perito recomendar replantio e o cliente não fizer, a área sai da apólice.','Perito vai em até 10 dias.'],u:G+'produtos-de-seguro-rural-1/graos/swiss-re/cg-multirrisco-sem-fesr'},
+{s:'Swiss Re',n:'Receita Agrícola (soja)',t:'safra',v:'Sem data (processo de 2010)',l:'Completa',c:'Eventos climáticos e variação do preço da soja.',a:'Replantio.',x:'Solo tipo 1, pragas, perda de qualidade e perdas pós-colheita.',seca:'Já vem na básica',k:'Quando 60% das plantas passam de 15 cm.',f:'Receita esperada × nível de cobertura − receita obtida',p:'Até 30 dias após os documentos.',w:['Preço pela bolsa de Chicago, convertido pelo dólar médio do mês anterior.','Em solo tipo 2, a produtividade garantida pode cair 15%.'],u:D+'15414_004321_2010-79.pdf'},
+{s:'Swiss Re',n:'Granizo',t:'safra',v:'Mai/2014',l:'Parcial',c:'Granizo em grãos, algodão, goiaba e maçã.',a:'Geada, ventos fortes, incêndio e replantio (menos amendoim).',x:'Nos grãos: alagamento, seca, raio, tromba d\'água e demora na colheita.',seca:'Não cobre',k:'7 dias para granizo e geada.',f:'Dano apurado − franquia, por quadra atingida',p:'Até 30 dias após os documentos.',w:['Perito em até 10 dias nos grãos.'],u:D+'15414_004559_2005-37.pdf'},
+{s:'Tokio Marine',n:'Agrícola Custeio',t:'safra',v:'2020 e 2021',l:'Quase completa',c:'Coberturas separadas: incêndio e raio, tromba d\'água, chuva, geada, granizo, ventos, temperatura, seca, inundação e vento frio.',a:'Não germinação.',x:'Área recém-convertida, pós-cana e consórcio sem autorização, seca em lavoura irrigada e semente própria (menos amendoim e arroz).',seca:'Conferir se foi contratada',k:'144 horas, prorrogáveis até 15 cm em mais de 75% da área.',f:'(custo × área) × (garantida − obtida) ÷ garantida',p:'Até 30 dias após os documentos.',w:['Participação do cliente de 20% na versão de 2020.','Incêndio sem registro no Corpo de Bombeiros perde a indenização.','Não apareceu entre as que operaram no PSR em 2024: confirme a subvenção.'],u:TK+'2021/07/agricola-custeio-condicoes-gerais-072021v1.pdf'},
+{s:'Too',n:'Multirrisco Produtividade',t:'safra',v:'Nov/2020',l:'Completa',c:'Granizo, seca, geada, vendaval, tromba d\'água, chuva, inundação, temperatura, raio e incêndio.',a:'Replantio, qualidade e salvamento.',x:'Pragas, variação de preço, semente de má qualidade e soja louca.',seca:'Já vem na básica',k:'Mais de 60% das plantas acima de 15 cm (verão) ou 10 cm (inverno). Após o plantio: vistoria e 7 dias.',f:'Esperada × nível × preço × área × (garantida − obtida) ÷ garantida',p:'Até 30 dias após os documentos.',w:['Aviso em 8 dias corridos. Seca e chuva excessiva: 5 dias após o fim do período.','Há rateio se o declarado for menor que 90% do apurado.','As regras de replantio se contradizem no texto. Peça confirmação.'],u:G+'produtos-de-seguro-rural-1/graos/too/cg-produtividade-sem-fesr'},
+
+{s:'Essor',n:'Frutas e Hortaliças',t:'fruta',v:'Sem data (processo de 2012)',l:'Completa',c:'Granizo na maioria das culturas. Chuva, geada, vento e estiagem só em culturas e coberturas específicas.',a:'Geada em uva, queda de parreiral, replantio de tomate indústria e tela de cultivo protegido.',x:'Pragas, doenças, roubo, queda de cotação e impossibilidade de venda.',k:'2 dias na maioria das frutas; 7 em alho, cebola, batata, tomate de mesa, morango e pimentão; 15 em melão e melancia.',f:'% de dano × limite − franquia',p:'Até 30 dias após os documentos.',w:['Uva: geada é adicional, com carência de 15 dias.','Fruto que cai da categoria 1 para a 2 conta como 50% de dano em caqui, figo, goiaba, manga e pêssego.','O documento não traz o nome da seguradora: a atribuição à Essor é dedução.'],u:D+'15414_004513_2012-47.pdf'},
+{s:'Sancor',n:'Frutas e Hortaliças',t:'fruta',v:'Mar/2018',l:'Parcial',c:'Granizo, geada, chuva, frio, ventos a partir de 54 km/h e seca, conforme a cultura.',a:'Raleio, produção mínima, tratamento fitossanitário e geada para uva.',x:'Pragas, fogo, roubo, queda de preço e falta de irrigação quando exigida.',k:'Maçã e pera: 3 dias.',f:'% de dano × limite da área atingida − franquia',p:'Até 30 dias após os documentos.',w:['Maçã, pera, uva, tomate, cítricos, melão, melancia, manga, mamão e morango, entre outras.'],u:D+'15414.900131201831.pdf'},
+{s:'Porto',n:'Granizo para pomares e hortas',t:'fruta',v:'Guia do Ministério de 2022',l:'Sem documento',c:'Granizo para cerca de 30 frutas e hortaliças.',a:'Não consultado.',x:'Não consultado.',k:'Não consultado.',f:'Não consultado.',p:'Não consultado.',w:['O multirrisco de grãos foi encerrado em 1º de novembro de 2022. Não cote soja e milho na Porto.','Confirme se o granizo continua à venda.'],u:'https://www.portoseguro.com.br/seguro-para-agronegocios'},
+{s:'Fairfax',n:'Florestas',t:'flor',v:'Mai/2015',l:'Completa',c:'Incêndio, raio, explosão e queda de aeronaves em floresta plantada ou nativa.',a:'Combate a incêndio, fenômenos meteorológicos, ventos fortes e madeira cortada.',x:'Pragas, doenças, queimada para limpeza e instalações.',k:'Ventos e outros fenômenos: 90 dias após o transplante, em plantio recente.',f:'% de perda × valor por hectare × área − franquia',p:'Até 30 dias após os documentos.',w:['Aviso de corte com 15 dias.','Madeira cortada: a cobertura termina 45 dias após o corte.','Floresta acima de 4 anos: o inventário é por conta do cliente.'],u:D+'15414_901782_2014-15.pdf'},
+{s:'Allianz',n:'Pecuário',t:'pec',v:'Tabela do Ministério, sem data',l:'Só tabela',c:'Morte por asfixia, raio, envenenamento, incêndio, calor, granizo e frio.',a:'Não listadas.',x:'Doença não aparece na lista.',k:'Não consultado.',f:'% de perdas × limite − franquia',p:'Não consultado.',w:['Bovinos, búfalos, caprinos e ovinos.','Participação de 5% a 20%.','Confirme se ainda é vendido.'],u:D+'PECUARIO.pdf'},
+{s:'Mapfre',n:'Pecuário',t:'pec',v:'Tabela do Ministério, sem data',l:'Só tabela',c:'Morte por acidente, doença não epidêmica, raio, intoxicação, parto e outras.',a:'Não listadas.',x:'Doença epidêmica.',k:'Não consultado.',f:'(mortos − franquia) × valor do animal − participação',p:'Não consultado.',w:['Bovinos, búfalos, caprinos, ovinos, suínos, asininos e muares.','Franquia de 1% dos animais e participação de 10% a 15%.','Confirme se ainda é vendido.'],u:D+'PECUARIO.pdf'},
+{s:'Swiss Re',n:'Pecuário',t:'pec',v:'Tabela do Ministério, sem data',l:'Só tabela',c:'Morte por acidente, doença, parto, raio, intoxicação e eutanásia indicada por veterinário.',a:'Coberturas com participação de 0% a 50%.',x:'Não listado.',k:'Não consultado.',f:'Limite − participação ou franquia',p:'Não consultado.',w:['Animais de consumo, produção e reprodução.','Participação de 5% a 50%. Rebanho mínimo de 3 a 9 cabeças.','Confirme se ainda é vendido.'],u:D+'PECUARIO.pdf'}
+];
+// resumo por seguradora; psr = % da subvenção em 2024
+const SEG=[
+['Allianz',6.5,'Safra, máquinas e pecuário a confirmar. Contratação digital de máquinas desde setembro de 2026.','Todo o país, com alguns casos sob consulta.'],
+['AXA',null,'Máquinas e equipamentos. Nenhum produto de safra encontrado.','Não informada.'],
+['Essor',15.2,'Safra, frutas e hortaliças, pastagem (paramétrico) e máquinas, com a AgroBrasil. A maior fatia do PSR fora do grupo BB.','BA, DF, GO, MA, MG, MS, MT, PA, PR, RS, SC, SP e TO.'],
+['Fairfax',0.6,'Safra, floresta, pecuário e aquícola. A única do guia de 2022 com aquícola.','Todo o país, com alguns casos sob consulta.'],
+['HDI',0,'Máquinas e patrimônio. Condições gerais ainda não encontradas.','Não informada.'],
+['Mapfre',10.4,'Safra, frutas, café, floresta, pecuário, máquinas e fazenda completa.','Todas as UFs, menos AC e AM.'],
+['Porto',2.2,'Granizo para frutas e hortaliças e máquinas. O multirrisco de grãos foi encerrado em 2022.','BA, GO, MG, MS, MT, PR, SP e TO.'],
+['Sancor',4.4,'Safra, café, cana (incêndio), frutas e hortaliças.','Todas as UFs, menos AC e AM.'],
+['Sombrero',3.8,'Safra de verão e inverno, algodão, cana, milho com braquiária e máquinas.','Todo o país, com alguns casos sob consulta.'],
+['Sompo',4.4,'Safra, granizo para frutas, paramétrico e máquinas.','Todo o país, com alguns casos sob consulta.'],
+['Swiss Re',6.1,'Safra, receita, granizo, café, cana, floresta e pecuário. Máquinas a confirmar.','Todo o país.'],
+['Tokio Marine',null,'Safra, granizo, máquinas e fazenda. Não apareceu entre as que operaram no PSR em 2024.','Todas as UFs do guia, inclusive AC e AM.'],
+['Too',2.1,'Multirrisco para soja, milho e trigo, e paramétrico.','Todas as UFs do guia, inclusive AC e AM.']
+];
+const PERG={lav:['Qual é a cultura e a área total plantada?','Município e coordenadas da área?','Data prevista de plantio e tipo de solo?','É área nova, pós-pastagem, pós-cana ou consorciada?','É irrigada?','Tem histórico de produtividade dos últimos 5 anos?','Financiou o custeio? Com qual banco?','Quer cobrir o custo investido ou a produtividade?','Guarda as notas fiscais de insumos?'],
+maq:['Marca, modelo, ano e número de série?','Está financiada ou em garantia de crédito rural?','Quanto vale hoje no mercado?','Quem opera? Tem habilitação e treinamento?','Roda em via pública ou trabalha perto de rio ou represa?','Presta serviço para terceiros?','Quer roubo, vidros, danos elétricos e aluguel de substituta?'],
+gado:['Espécie, raça, idade e quantidade?','Qual é a finalidade: corte, leite, reprodução?','Valor por animal?','Tem controle de vacinas e veterinário responsável?','Quer cobrir doença ou só acidente?'],
+flor:['Espécie, idade e área dos talhões?','Tem aceiro e plano de combate a incêndio?','Quando está previsto o corte?','Quer cobrir vento além de incêndio?'],
+faz:['Quais construções, silos e estoques existem?','Algum bem está em garantia de crédito rural?','Tem turismo, animais soltos perto de estrada ou funcionários?','Quer cobrir a parada da atividade (lucros cessantes)?']};
+const CASOS=[
+['Soja, milho ou trigo',['Essor','Mapfre','Allianz','Swiss Re','Sancor','Sompo','Sombrero','Too'],'lav','Pergunte pela seca: na Allianz ela é adicional. Não cote na Porto.'],
+['Frutas e hortaliças',['Essor','Sancor','Porto','Mapfre','Swiss Re','Sompo'],'lav','Na maioria dos produtos, só granizo. Confirme se a Porto ainda vende.'],
+['Café',['Mapfre','Sancor','Swiss Re','Sompo','Essor','Fairfax'],'lav','A Sancor tem cobertura para quebra da safra seguinte, junto com a de geada.'],
+['Cana-de-açúcar',['Mapfre','Swiss Re','Sombrero','Essor','Sancor','Fairfax'],'lav','Na Sancor, só incêndio. Na Mapfre, cana não tem carência.'],
+['Trator e colheitadeira',['Sompo','Allianz','Tokio Marine','Porto','Essor','AXA','HDI','Sombrero','Mapfre'],'maq','Primeiro descubra se a máquina está financiada: define penhor ou benfeitorias.'],
+['Fazenda: galpão, silo e estoque',['Mapfre','Tokio Marine'],'faz','O Multirrisco da Mapfre tem responsabilidade civil para fuga de animais e turismo rural.'],
+['Gado e outros animais',['Swiss Re','Mapfre','Fairfax','Allianz'],'gado','Na tabela do Ministério, a lista da Allianz não traz doença.'],
+['Floresta plantada',['Fairfax','Swiss Re','Mapfre','Porto'],'flor','Incêndio é a base. Vento entra como adicional na Fairfax.'],
+['Pastagem',['Essor'],'lav','Seguro paramétrico, listado no guia do Ministério de 2022.']
+];
+// pergunta, resposta, tema, palavras extras
+const FAQ=[
+['Penhor rural ou benfeitorias: qual usar?','Pergunte se o bem está em garantia de crédito rural. Se estiver, é penhor rural. Se não, é benfeitorias. Na AXA, penhor rural aceita só equipamento comprado com recurso do BNDES.','Máquinas','financiado trator banco quitado'],
+['A seca está coberta?','Depende do produto. Já vem na básica em Mapfre Custeio, Sombrero, Sompo Produtividade, Swiss Re Multirrisco e Too. É adicional na Allianz. Na Tokio Marine, Essor e Sancor, confira se foi contratada. Seguro de granizo não cobre seca.','Safra','estiagem falta de chuva el niño'],
+['Roubo de trator está coberto?','Na Sompo, roubo e furto total já estão na básica. Na Essor, roubo com arrombamento também. Na Allianz e na Porto, é cobertura adicional. Furto simples, sem vestígio, quase sempre é adicional.','Máquinas','furto ladrão levaram máquina'],
+['O que é rateio e como evitar?','É a redução da indenização quando o bem foi declarado por menos do que vale. Exemplo da AXA: bem de R$ 118.000 declarado por R$ 95.000, com prejuízo de R$ 32.000, paga R$ 25.762,71. Evite declarando o valor de mercado atual e revisando na renovação.','Máquinas','valor declarado baixo proporcional infrasseguro'],
+['Qual é a margem antes de ter rateio?','Allianz benfeitorias: sem rateio a partir de 50% do valor apurado. Sompo, Porto e Essor penhor: a partir de 80%. Tokio Marine: a partir de 90%. AXA e Allianz penhor: sem margem localizada.','Máquinas','percentual valor declarado 80% 90%'],
+['Quando é perda total de máquina?','Quando o conserto chega a 75% do valor atual do bem. A regra vale em Allianz, AXA, Mapfre, Porto, Sompo e Tokio Marine Agro Fazendas.','Máquinas','pt indenização integral'],
+['Máquina velha pode ser segurada?','A Mapfre exclui equipamento com mais de 30 anos, salvo contratação específica. Na Sompo, idade declarada errada reduz a indenização. Nas demais, consulte a aceitação.','Máquinas','idade ano antigo usado'],
+['Trator na estrada está coberto?','Costuma ter restrição. Na Tokio Marine Benfeitorias, só entre frentes de trabalho, até 30 km. A Sompo exclui tráfego em via pública. A Mapfre exige habilitação B, C, D ou E.','Máquinas','rodovia via pública rua cnh asfalto'],
+['Quebra de vidro está coberta?','Na Sompo já vem na básica. A Allianz informa que também inclui. Na Mapfre, Porto, Tokio Marine e AXA, é adicional.','Máquinas','vidros cabine parabrisa'],
+['Bateu em pedra ou toco: cobre?','A Allianz informa que já inclui colisão com tocos e pedras na básica. Na Tokio Marine e na HDI, é cobertura adicional de obstáculo no solo.','Máquinas','obstáculo buraco tronco'],
+['Quanto tempo o seguro paga aluguel de outra máquina?','Porto: no máximo 3 meses. Mapfre e Tokio Marine: até 6 meses, com teto de um sexto do limite por mês. Allianz: parcelas mensais, com carência de 5 dias.','Máquinas','substituta alugar parado'],
+['Colheitadeira tem regra especial?','Sim. Na Tokio Marine Benfeitorias, a cláusula de combate a incêndio exige limpeza a cada 6 horas e sistema funcionando. Sem isso, o cliente perde a indenização. A Sompo também tem condições próprias para colheitadeiras.','Máquinas','incêndio fogo limpeza'],
+['O operador da máquina está coberto?','A Allianz tem acidentes pessoais do operador, para empregado de 18 a 70 anos. Mapfre e Tokio Marine têm responsabilidade civil do empregador, para morte ou invalidez.','Máquinas','funcionário empregado acidente tratorista'],
+['Custeio ou produtividade: qual oferecer?','Custeio protege o dinheiro investido e combina com quem financiou a safra. Produtividade paga a diferença entre o garantido e o colhido, e combina com quem tem bom histórico de colheita.','Safra','diferença modalidade'],
+['O que é seguro de receita?','Cobre a produção vezes o preço. Paga se a colheita cair, se o preço cair ou as duas coisas. O da Swiss Re é para soja, com preço da bolsa de Chicago convertido pelo dólar médio do mês anterior.','Safra','faturamento preço soja bolsa'],
+['Como se calcula a indenização da safra?','A conta mais comum é (produtividade garantida − obtida) ÷ garantida × limite. Exemplo: garantiu 40 sacas, colheu 30 e o limite é R$ 200.000. A conta é 10 ÷ 40 × 200.000 = R$ 50.000, menos a franquia, se houver.','Safra','fórmula conta cálculo sacas'],
+['O que é nível de cobertura?','É o percentual da produtividade esperada que o cliente escolhe garantir. Com 60 sacas esperadas e nível de 70%, garante 42 sacas. Na Mapfre Custeio, o nível vai até 85%.','Safra','percentual garantida esperada'],
+['Plantou fora do zoneamento: perde o seguro?','Na prática, sim. Allianz, Tokio Marine, Sombrero, Sompo e Swiss Re tratam o plantio fora do ZARC como exclusão, descumprimento ou critério de recusa.','Safra','zarc época janela plantio'],
+['Posso segurar só parte da lavoura?','Tokio Marine e Sompo exigem segurar toda a área plantada da cultura. Em Allianz, Sompo e Swiss Re, área plantada maior que a declarada reduz a indenização.','Safra','área talhão parcial'],
+['Área nova ou ex-pastagem é aceita?','Geralmente não. Mapfre exclui o primeiro ano. Sompo, Tokio Marine e Sancor Granizo excluem o primeiro e o segundo. Essor Custeio e Sombrero também excluem área recém-aberta.','Safra','pasto cerrado mata desmatamento abertura'],
+['Solo arenoso tem problema?','Tem. Allianz Custeio e Swiss Re Receita não aceitam solo tipo 1. Sombrero exclui área com mais de 50% de solo arenoso. Mapfre exclui seca em propriedade com mais de 70% de solo tipo 1.','Safra','tipo 1 areia argila'],
+['Milho com braquiária pode?','A Sombrero aceita milho segunda safra com braquiária. A Fairfax oferecia a cobertura em 2020. A maioria das outras exclui cultura consorciada.','Safra','consórcio safrinha consorciado'],
+['Lavoura irrigada tem cobertura de seca?','Tokio Marine Custeio e Sompo Produtividade excluem seca em lavoura irrigada. Swiss Re, Too, Allianz, Essor e Sancor têm exclusões ligadas à falha da irrigação.','Safra','pivô irrigação água'],
+['Praga e doença estão cobertas?','Não. Todos os produtos de safra consultados excluem pragas e doenças.','Safra','ferrugem lagarta percevejo fungo'],
+['O seguro cobre replantio?','Como adicional ou reembolso, em vários. Sancor paga até 75% do limite, a partir de 4 hectares. Swiss Re paga até 25%. A Sombrero reembolsa por chuva, tromba d\'água e granizo. O prazo do ZARC precisa ser respeitado.','Safra','replantar não germinou emergência'],
+['Precisa de nota fiscal dos insumos?','Guarde todas. A Allianz Custeio exige comprovar 85% do custo. Na Essor Custeio, até 15% do limite dispensa comprovação. Mapfre e Sombrero podem pedir.','Safra','comprovar recibo adubo semente'],
+['Existe carência no seguro de safra?','Sim, quase sempre. Vai de 2 a 15 dias e costuma se estender até a planta atingir certa altura, em geral 15 cm. Geada e seca têm prazo maior na Essor e na Sancor: 15 dias.','Safra','começa quando início vigência'],
+['Granizo em uva: quem cobre?','Essor e Sancor têm condições para uva. Na Essor, vale para uva de mesa e de vinho, com carência de 2 dias, prorrogável até 70% das plantas brotarem. Há adicional para queda de parreiral.','Frutas','parreira vinho videira'],
+['Uva contra geada: quem faz?','A Essor e a Sancor têm geada para uva como cobertura adicional. Na Essor, a carência é de 15 dias.','Frutas','parreira vinho'],
+['Granizo em fruta: o que conta como dano?','A perda de qualidade também conta. Na Essor, em caqui, figo, goiaba, manga e pêssego, passar da categoria 1 para a 2 vale 50% de dano, e descarte vale 100%.','Frutas','pomar categoria qualidade maçã'],
+['Tela antigranizo está coberta?','O cultivo protegido da Essor cobre o conserto da tela rompida por granizo e o dano aos frutos.','Frutas','estufa plástico cobertura'],
+['Boi que morre de doença está coberto?','Pela tabela do Ministério, Swiss Re cobre doença e Mapfre cobre doença não epidêmica. A lista da Allianz não traz doença. A tabela não tem data: confirme antes.','Pecuário','gado vaca bovino rebanho aftosa'],
+['E se o boi fugir e causar acidente?','É responsabilidade civil por fuga de animais, adicional na Mapfre Multirrisco e na Tokio Marine Agro Fazendas. As duas excluem falha no cercamento.','Fazenda','gado estrada batida terceiro vaca solta'],
+['Grão armazenado no silo tem seguro?','Sim, como produto estocado, em penhor ou benfeitorias. Na Tokio Marine, fermentação só com umidade de até 13% e termometria. Na Mapfre, produto ao ar livre fica fora, menos em silo bolsa.','Fazenda','armazém estoque soja colhida silo bolsa'],
+['O que é o PSR e quanto ajuda?','É o programa federal que paga parte do prêmio. Vale para agrícola, pecuário, aquícola e florestas. Não vale para penhor rural nem benfeitorias. O percentual e o orçamento mudam: confirme com a seguradora antes de prometer.','Subvenção','subsídio desconto governo subvenção federal'],
+['Quais seguradoras operaram com subvenção?','Em 2024, da sua carteira: Essor, Mapfre, Allianz, Swiss Re, Sancor, Sompo, Sombrero, Porto, Too, Fairfax e HDI. Tokio Marine e AXA não aparecem na tabela. O credenciamento muda: confirme.','Subvenção','psr lista credenciada'],
+['Quanto tempo a seguradora leva para aceitar?','Nos documentos mais antigos, 15 dias, ou 45 quando há subvenção. Em Allianz, AXA, Mapfre Penhor e Tokio Marine Agro Fazendas, o prazo é de 25 dias.','Contratação','proposta aceitação análise'],
+['Qual é o prazo para avisar o sinistro?','Imediatamente, em todas. Allianz Custeio e Too fixam 8 dias corridos, e 5 dias após o fim do período para seca e chuva excessiva.','Sinistro','aviso comunicar dias'],
+['Em quanto tempo a seguradora paga?','Na maioria, até 30 dias após o último documento. Allianz e Sompo Penhor têm 30 dias para decidir e mais 30 para pagar. No Multirrisco da Mapfre, de 30 a 120 dias.','Sinistro','pagamento indenização demora'],
+['O cliente pode colher antes do perito?','Não sem autorização por escrito. Colher antes pode tirar o direito à indenização. Avise o início da colheita com 15 dias de antecedência.','Sinistro','colheita vistoria laudo'],
+['Pode consertar a máquina antes da vistoria?','Só com autorização. Sompo, Mapfre, Porto, Essor e AXA proíbem iniciar o conserto antes. A exceção é evitar que o dano piore.','Sinistro','oficina reparo mecânico'],
+['O cliente discorda do laudo. E agora?','Conteste rápido e por escrito. Na Sombrero, são 48 horas úteis. Na Swiss Re Multirrisco, 48 horas sem assinar vale como concordância.','Sinistro','perito reinspeção contestar'],
+['Incêndio na lavoura ou na máquina: o que fazer?','Registre no Corpo de Bombeiros. Sem isso, Tokio Marine Custeio e Essor Grãos preveem perda do direito. Depois avise a seguradora e guarde fotos e vídeos.','Sinistro','fogo queimada bombeiros']
+];
+const GLOS=[['Apólice','Documento que formaliza o seguro, com coberturas, limites e prazos.'],['Benfeitorias','Seguro de bens rurais que não estão em garantia de crédito: máquinas, galpões, estoques.'],['Carência','Período depois do início da vigência em que ainda não há cobertura.'],['Custeio','Dinheiro gasto para formar a lavoura. Também é o seguro que protege esse valor.'],['CPR','Cédula de Produto Rural: título em que o produtor promete entregar produto ou dinheiro.'],['FESR','Fundo de Estabilidade do Seguro Rural. Os produtos são registrados com ou sem essa cobertura.'],['Franquia','Parte do prejuízo que fica com o cliente. Na dedutível, é sempre descontada. Na simples, se o prejuízo passar dela, não há desconto.'],['LMI','Limite Máximo de Indenização: o teto que a seguradora paga por cobertura.'],['LMGA','Limite Máximo de Garantia da Apólice: o teto de toda a apólice.'],['Lucros cessantes','Lucro que a fazenda deixa de ganhar enquanto a atividade está parada.'],['Multirrisco','Seguro de safra que cobre um conjunto amplo de eventos climáticos.'],['Nível de cobertura','Percentual da produtividade esperada que fica garantido.'],['Paramétrico','Seguro que paga quando um índice combinado é atingido, como falta de chuva, sem medir a perda no campo.'],['Penhor rural','Seguro do bem dado em garantia de crédito rural.'],['Perda total','Quando o conserto custa 75% ou mais do valor atual, na maioria dos contratos.'],['POS','Participação Obrigatória do Segurado: parte que o cliente assume. Pode se somar à franquia.'],['Primeiro risco absoluto','Forma de contratação sem rateio: paga o prejuízo até o limite.'],['Primeiro risco relativo','Forma de contratação que pode ter rateio se o valor declarado ficar abaixo do exigido.'],['Produtividade esperada','Média que a lavoura deveria produzir, pelo histórico do cliente ou dados oficiais.'],['Produtividade garantida','Produtividade esperada vezes o nível de cobertura. Abaixo dela, há indenização.'],['Produtividade obtida','O que foi colhido de fato, medido pelo perito.'],['PSR','Programa de Subvenção ao Prêmio do Seguro Rural: o governo federal paga parte do prêmio.'],['Rateio','Redução da indenização porque o bem foi segurado por menos do que vale.'],['Riscos nomeados','Seguro que cobre só os eventos listados na apólice.'],['Risco total','Forma de contratação em que o limite deve ser igual ao valor do bem. Se for menor, há rateio.'],['Romaneio','Registro de pesagem e entrega dos grãos. Serve de prova no sinistro.'],['Salvados','O que sobra do bem depois do sinistro e ainda tem valor.'],['Solo tipo 1','Solo de textura arenosa, com pouca água disponível. Muitas seguradoras recusam ou restringem.'],['Talhão','Parte delimitada da lavoura.'],['Tromba d\'água','Chuva muito intensa em pouco tempo.'],['ZARC','Zoneamento Agrícola de Risco Climático: define a época de plantio por cultura, município e solo.']];
+const SIN={lav:[['Avise a seguradora no mesmo dia','Allianz Custeio e Too fixam 8 dias corridos. Nas demais, é imediato. Anote o protocolo.'],['Registre a prova','Fotos e vídeos com data e localização. Em incêndio, registro no Corpo de Bombeiros.'],['Não colha, não replante e não destrua','Espere a vistoria ou a autorização por escrito.'],['Acompanhe o perito','Leve croqui, data de plantio e notas fiscais. Leia o laudo antes de assinar.'],['Conteste rápido se discordar','Há prazos de 48 horas na Sombrero e na Swiss Re.'],['Avise a colheita com 15 dias','Vale mesmo se a lavoura se recuperou em parte.'],['Entregue os documentos finais','Aviso de fim de colheita, romaneios, documento pessoal, endereço e dados bancários.']],
+maq:[['Proteja pessoas e evite piorar o dano','Despesa de salvamento pode ser reembolsada, dentro do limite da apólice.'],['Avise a seguradora na hora','Se for penhor rural, avise também o banco.'],['Faça o boletim de ocorrência','Obrigatório em roubo e furto. Em incêndio, registro no Corpo de Bombeiros.'],['Não conserte antes da autorização','Na Mapfre, a espera é de 7 dias após orçamentos e perícias.'],['Separe os documentos da máquina','Nota fiscal, número de série, revisões e habilitação do operador.'],['Peça orçamento detalhado','De preferência, dois. Se chegar a 75% do valor atual, pode ser perda total.']]};
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const I={q:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.1.9-1.1 1.8M12 16.8v.1"/>',doc:'<path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/>',seg:'<path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/>',g:'<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>',ch:'<path d="M6 9l6 6 6-6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+const SYN={morreu:'morre morte',morrer:'morre morte',pagar:'paga pagamento',demora:'prazo',caminhao:'transporte',chuva:'alagamento inundacao',enchente:'alagamento inundacao',quebrou:'acidente conserto',consertar:'conserto',vidro:'cabine',operador:'empregado',estragou:'dano',banco:'penhor financiado',financiado:'penhor',quitado:'benfeitorias',trator:'maquina equipamento',colheitadeira:'maquina',boi:'gado pecuario animal',vaca:'gado pecuario animal',gado:'pecuario bovino animal',cavalo:'pecuario animal',seca:'estiagem',estiagem:'seca',roubo:'furto',furto:'roubo',fogo:'incendio',eucalipto:'floresta',pinus:'floresta',madeira:'floresta',safrinha:'milho',indenizacao:'pagamento',subsidio:'psr',subvencao:'psr',toco:'obstaculo',pedra:'obstaculo',tokio:'tokio marine',swiss:'swiss re',galpao:'benfeitorias',silo:'estoque'};
+const STOP=new Set('a o as os de da do das dos em no na nos nas um uma e ou que qual quais como para por com se eu meu minha tem ter quando onde ser esta coberto coberta cobre cobertura seguro seguros seguradora seguradoras pode'.split(' '));
+const IDX=[];
+FAQ.forEach((f,i)=>IDX.push({k:'faq',i,t:norm(f[0]),b:norm(f[1]+' '+f[2]+' '+f[3])}));
+PROD.forEach((p,i)=>IDX.push({k:'prod',i,t:norm(p.s+' '+p.n),b:norm([TIPOS[p.t],p.c,p.a,p.x,p.r,p.k,p.f,...p.w].join(' '))}));
+SEG.forEach((s,i)=>IDX.push({k:'seg',i,t:norm(s[0]),b:norm(s[2]+' '+s[3])}));
+GLOS.forEach((g,i)=>IDX.push({k:'glos',i,t:norm(g[0]),b:norm(g[1])}));
+const stem=w=>w.length>4?w.replace(/(oes|s)$/,''):w;
+function terms(q){const all=norm(q).split(/[^a-z0-9]+/).filter(Boolean),t=all.filter(w=>!STOP.has(w));return (t.length?t:all).map(stem)}
+function buscar(q){
+ const T=terms(q);if(!T.length)return[];const full=norm(q.trim());
+ const at=(s,w)=>{const i=s.search(new RegExp('(^|[^a-z0-9])'+w));return i>=0};
+ return IDX.map(d=>{let n=0,hit=0;for(const w of T){let v=at(d.t,w)?10:at(d.b,w)?4:0;if(!v&&SYN[w])for(const y of SYN[w].split(' '))v=Math.max(v,at(d.t,y)?5:at(d.b,y)?2:0);if(v)hit++;n+=v}
+  if(hit<Math.ceil(T.length*.5))return null;if(d.t.includes(full))n+=12;if(d.k==='glos'&&d.t===full)n+=20;if(d.k==='seg'&&d.t.startsWith(full))n+=20;if(d.k==='faq')n+=3;return{...d,n:n*hit/T.length}}).filter(Boolean).sort((a,b)=>b.n-a.n)}
+let T=[];
+function hl(s){s=String(s);if(!T.length)return esc(s);const n=[...s].map(c=>norm(c)||' ').map(c=>c[0]).join('');if(n.length!==s.length)return esc(s);
+ const R=new RegExp('(?<![a-z0-9])('+T.filter(w=>w.length>2).join('|')+')[a-z0-9]*','g');if(!T.some(w=>w.length>2))return esc(s);let o='',p=0;for(const m of n.matchAll(R)){o+=esc(s.slice(p,m.index))+'<mark>'+esc(s.slice(m.index,m.index+m[0].length))+'</mark>';p=m.index+m[0].length}return o+esc(s.slice(p))}
+let uid=0;
+const acc=(ic,t,sub,body,open)=>{const id='p'+(++uid);return `<div class="acc${open?' open':''}"><button class="row" aria-expanded="${!!open}" aria-controls="${id}"><span class="ico">${svg(ic)}</span><span class="lbl">${t}${sub?`<small>${sub}</small>`:''}</span><span class="chev">${svg('ch')}</span></button><div class="panel" id="${id}"><div><div class="panel-in">${body}</div></div></div></div>`};
+const faqH=(f,o)=>acc('q',hl(f[0]),esc(f[2]),`<p>${hl(f[1])}</p>`,o);
+const campos=p=>[['O que cobre',p.c],['Adicionais',p.a],['Não cobre',p.x],p.r&&['Rateio',p.r],p.seca&&['Seca',p.seca],p.k&&['Início ou carência',p.k],p.f&&['Cálculo',p.f],['Pagamento',p.p]].filter(Boolean);
+const prodH=(p,o)=>acc('doc',hl(p.s+' · '+p.n),esc(TIPOS[p.t]+' · '+p.v),`<dl class="ficha">${campos(p).map(([a,b])=>`<dt>${a}</dt><dd>${hl(b)}</dd>`).join('')}</dl><div class="aten"><b>Atenção</b><ul>${p.w.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></div><div class="fonte"><span>Leitura: ${esc(p.l)}</span><a class="lnk" href="${esc(p.u)}" target="_blank" rel="noopener">Abrir documento</a></div>`,o);
+const segH=(s,o)=>acc('seg',hl(s[0]),'Seguradora',`<p>${hl(s[2])}</p><p style="margin-top:8px"><b>Região:</b> ${hl(s[3])}</p><button class="lnk" data-seg="${esc(s[0])}">Ver produtos da ${esc(s[0])}</button>`,o);
+const glosH=(g,o)=>acc('g',hl(g[0]),'Glossário',`<p>${hl(g[1])}</p>`,o);
+const R={faq:(i,o)=>faqH(FAQ[i],o),prod:(i,o)=>prodH(PROD[i],o),seg:(i,o)=>segH(SEG[i],o),glos:(i,o)=>glosH(GLOS[i],o)};
+const NOME={todos:'Tudo',faq:'Dúvidas',prod:'Produtos',seg:'Seguradoras',glos:'Glossário'};
+let filtro='todos',tema='Todas';
+const inp=$('#q');
+function inicio(){
+ uid=0;const q=inp.value.trim();$('#limpar').hidden=!q;T=q?terms(q):[];const el=$('#res');
+ if(!q){const temas=['Todas',...new Set(FAQ.map(f=>f[2]))],L=FAQ.filter(f=>tema==='Todas'||f[2]===tema);
+  el.innerHTML=`<h2 class="vt">Dúvidas <b>mais comuns.</b></h2><p class="vs">${FAQ.length} respostas prontas para o atendimento. Escolha um tema ou use a busca.</p><div class="chips">${temas.map(t=>`<button class="chip" data-tema="${esc(t)}" aria-pressed="${t===tema}">${esc(t)}</button>`).join('')}</div><div class="card">${L.map((f,i)=>faqH(f,i===0)).join('')}</div>`;return}
+ const A=buscar(q),n=k=>k==='todos'?A.length:A.filter(x=>x.k===k).length;if(filtro!=='todos'&&!n(filtro))filtro='todos';
+ if(!A.length){el.innerHTML=`<div class="card vazio"><h2 class="vt">Não achei <b>essa resposta.</b></h2><p>Tente uma palavra mais simples, como “trator”, “geada” ou o nome da seguradora. Se for dúvida nova, copie a pergunta e mande para o Claude incluir aqui.</p><button class="btn" data-copy="${esc('Dúvida sobre seguro agro para incluir no meu ambiente: '+q)}">Copiar pergunta</button></div>`;return}
+ const L=A.filter(x=>filtro==='todos'||x.k===filtro).slice(0,20);
+ el.innerHTML=`<h2 class="vt">Resultados para <b>${esc(q)}</b></h2><p class="vs" role="status">${A.length} ${A.length===1?'resultado':'resultados'}${A.length>L.length&&filtro==='todos'?', mostrando os '+L.length+' mais próximos':''}.</p><div class="chips">${Object.keys(NOME).map(k=>`<button class="chip" data-f="${k}" aria-pressed="${k===filtro}" ${n(k)?'':'disabled'}>${NOME[k]} ${n(k)}</button>`).join('')}</div><div class="card">${L.map((x,i)=>R[x.k](x.i,i===0)).join('')}</div>`}
+let caso=0;
+function cotar(){const c=CASOS[caso],P=PERG[c[2]];
+ $('#v-cotar').innerHTML=`<h2 class="vt">O que o cliente <b>quer proteger?</b></h2><p class="vs">A ordem é ponto de partida, pelos produtos encontrados e pelo volume no PSR. Não compara preço nem aceitação.</p><div class="chips">${CASOS.map((x,i)=>`<button class="chip" data-caso="${i}" aria-pressed="${i===caso}">${esc(x[0])}</button>`).join('')}</div><div class="nota">${esc(c[3])}</div><div class="caso"><div class="box"><h3>Onde cotar</h3><ol class="ordem">${c[1].map(s=>{const g=SEG.find(x=>x[0]===s);return `<li><button data-seg="${esc(s)}"><b>${esc(s)}</b><span>${g[1]?String(g[1]).replace('.',',')+'% do PSR':'Ver produtos'}</span></button></li>`}).join('')}</ol></div><div class="box"><h3>O que perguntar</h3><ul class="perg">${P.map((x,i)=>`<li><label><input type="checkbox" id="pg${i}"><span>${esc(x)}</span></label></li>`).join('')}</ul><button class="btn" style="margin-top:14px" data-copy="${esc('Para cotar o seguro, preciso destas informações:\n\n'+P.map((x,i)=>(i+1)+'. '+x).join('\n'))}">Copiar para o WhatsApp</button></div></div>`}
+let ct='maq',cs=[];
+const DEF={maq:['Sompo','Allianz','Tokio Marine'],safra:['Allianz','Mapfre','Sompo'],fruta:['Essor','Sancor'],pec:['Allianz','Mapfre','Swiss Re']};
+const base=t=>{cs=[];for(const s of DEF[t]){const i=PROD.findIndex(p=>p.t===t&&p.s===s);if(i>=0)cs.push(i)}};
+function comparar(){const L=PROD.map((p,i)=>[p,i]).filter(([p])=>p.t===ct),S=cs.map(i=>PROD[i]);
+ const rows=[['O que cobre','c'],['Adicionais','a'],['Não cobre','x'],['Rateio','r'],['Seca','seca'],['Início ou carência','k'],['Cálculo','f'],['Pagamento','p'],['Atenção','w']].filter(([,k])=>S.some(p=>p[k]));
+ $('#v-comparar').innerHTML=`<h2 class="vt">Compare até <b>três produtos.</b></h2><p class="vs">Escolha o tipo de seguro e depois os produtos. O quarto escolhido entra no lugar do primeiro.</p><div class="chips">${Object.keys(DEF).map(k=>`<button class="chip" data-ct="${k}" aria-pressed="${k===ct}">${TIPOS[k]}</button>`).join('')}</div><div class="chips desl">${L.map(([p,i])=>`<button class="chip" data-cp="${i}" aria-pressed="${cs.includes(i)}">${esc(p.s+' · '+p.n)}</button>`).join('')}</div>${S.length?`<div class="card scroll" tabindex="0" role="region" aria-label="Comparação"><table class="cmp"><thead><tr><th scope="col"><span hidden>Item</span></th>${S.map(p=>`<th scope="col">${esc(p.s)}<small>${esc(p.n+' · '+p.v)}</small></th>`).join('')}</tr></thead><tbody>${rows.map(([n,k])=>`<tr><th scope="row">${n}</th>${S.map(p=>`<td>${k==='w'?'<ul>'+p.w.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(p[k]||'Não informado')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="card vazio"><p>Escolha ao menos um produto acima.</p></div>'}`}
+let sg=null;
+function segs(){T=[];uid=1000;const el=$('#v-seguradoras');
+ if(sg){const s=SEG.find(x=>x[0]===sg),L=PROD.filter(p=>p.s===sg);el.innerHTML=`<button class="lnk" data-volta>← Todas as seguradoras</button><h2 class="vt"><b>${esc(s[0])}</b></h2><p class="vs">${esc(s[2])} Região: ${esc(s[3])}</p><div class="card">${L.length?L.map((p,i)=>prodH(p,i===0)).join(''):'<div class="vazio"><p>Nenhuma condição geral catalogada.</p></div>'}</div>`;return}
+ el.innerHTML=`<h2 class="vt">As 13 seguradoras <b>da sua carteira.</b></h2><p class="vs">A barra mostra a fatia de cada uma na subvenção federal de 2024.</p><div class="seg2">${SEG.map(s=>`<button class="tile" data-seg="${esc(s[0])}"><h3>${esc(s[0])}</h3><p>${esc(s[2])}</p><span class="psr">${s[1]===null?'Não aparece no PSR de 2024':`<span><b>${s[1]?String(s[1]).replace('.',',')+'%':'Menos de 0,1%'}</b> do PSR</span><span class="barra"><i style="width:${s[1]/15.2*100}%"></i></span>`}</span></button>`).join('')}</div>`}
+let st='lav';
+function sinistro(){$('#v-sinistro').innerHTML=`<h2 class="vt">Deu sinistro. <b>O que fazer agora.</b></h2><p class="vs">Os erros que mais tiram o direito à indenização são avisar tarde, colher antes da vistoria e consertar sem autorização.</p><div class="chips"><button class="chip" data-st="lav" aria-pressed="${st==='lav'}">Lavoura</button><button class="chip" data-st="maq" aria-pressed="${st==='maq'}">Máquina ou benfeitoria</button></div><div class="card"><ol class="passos">${SIN[st].map((x,i)=>`<li><i>${i+1}</i><div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div></li>`).join('')}</ol></div><button class="btn" style="margin-top:16px" data-copy="${esc((st==='lav'?'Sinistro na lavoura':'Sinistro na máquina ou benfeitoria')+': o que fazer\n\n'+SIN[st].map((x,i)=>(i+1)+'. '+x[0]+'. '+x[1]).join('\n'))}">Copiar passo a passo para o cliente</button>`}
+$('#v-glossario').innerHTML=`<h2 class="vt">Glossário <b>do agro.</b></h2><p class="vs">${GLOS.length} termos que aparecem nas apólices e nas condições gerais.</p><div class="box"><dl class="glos">${GLOS.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl></div>`;
+const V=['inicio','cotar','comparar','seguradoras','sinistro','glossario'];
+function rota(){let h=location.hash.slice(1);if(!V.includes(h))h='inicio';V.forEach(v=>$('#v-'+v).hidden=v!==h);document.querySelectorAll('.nav a').forEach(a=>{const on=a.hash==='#'+h;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});({inicio,cotar,comparar,seguradoras:segs,sinistro}[h]||(()=>{}))()}
+const ir=h=>{if(location.hash==='#'+h)rota();else location.hash=h;scrollTo(0,0)};
+function toast(m){const t=$('.toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+const foco=s=>{const e=document.querySelector(s);if(e)e.focus({preventScroll:true})};
+document.addEventListener('click',async e=>{
+ const a=e.target.closest('.nav a');if(a){e.preventDefault();if(a.hash==='#seguradoras')sg=null;ir(a.hash.slice(1));return}
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.classList.contains('row')){const o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+ else if(d.ex){inp.value=d.ex;filtro='todos';ir('inicio');$('#res').scrollIntoView()}
+ else if(b.id==='limpar'){inp.value='';filtro='todos';inicio();inp.focus()}
+ else if(d.tema){tema=d.tema;inicio();foco(`[data-tema="${tema}"]`)}
+ else if(d.f){filtro=d.f;inicio();foco(`[data-f="${filtro}"]`)}
+ else if(d.caso){caso=+d.caso;cotar();foco(`[data-caso="${caso}"]`)}
+ else if(d.ct){ct=d.ct;base(ct);comparar();foco(`[data-ct="${ct}"]`)}
+ else if(d.cp){const i=+d.cp;cs=cs.includes(i)?cs.filter(x=>x!==i):[...cs,i].slice(-3);comparar();foco(`[data-cp="${i}"]`)}
+ else if(d.seg){sg=d.seg;ir('seguradoras')}
+ else if('volta' in d){sg=null;segs();scrollTo(0,0)}
+ else if(d.st){st=d.st;sinistro();foco(`[data-st="${st}"]`)}
+ else if(d.copy){try{await navigator.clipboard.writeText(d.copy);toast('Copiado')}catch{toast('Não consegui copiar. Selecione o texto na tela.')}}
+});
+inp.addEventListener('input',()=>{filtro='todos';if(location.hash&&location.hash!=='#inicio')ir('inicio');else inicio()});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){inp.blur();$('#res').scrollIntoView()}if(e.key==='Escape'){inp.value='';inicio()}});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();ir('inicio');inp.focus()}});
+addEventListener('hashchange',rota);base(ct);rota();
+}
+</script></body></html>
