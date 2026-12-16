@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <title>Parcer Agro</title>
+    <meta name="claude:search" content="Ambiente de consulta sobre seguro agro com a identidade da Parcer. O corretor busca uma dúvida e lê a resposta, vê onde cotar cada caso, compara produtos de 13 seguradoras, segue o passo a passo do sinistro e consulta o glossário, com fotos do campo em cada seção. Base de conhecimento, FAQ e comparador de seguro rural.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/componentes.css">
+    <link rel="stylesheet" href="css/paginas.css">
+  </head>
+  <body>
+    <header class="topo">
+      <div class="container">
+        <div class="logo"><img src="img/logo-navy.png" alt="PARCER"><span>Agro</span></div>
+        <nav class="menu menu-topo" aria-label="Seções">
+          <a href="#inicio">Dúvidas</a>
+          <a href="#cotar">Onde cotar</a>
+          <a href="#comparar">Comparar</a>
+          <a href="#seguradoras">Seguradoras</a>
+          <a href="#sinistro">Sinistro</a>
+          <a href="#glossario">Glossário</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="pagina-inicio">
+        <div class="abertura">
+          <img src="img/fotos/abertura.webp" alt="">
+          <div class="container">
+            <h1>Qual é a sua dúvida <b>sobre seguro agro?</b></h1>
+            <div class="busca" role="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input id="campo-busca" type="search" autocomplete="off" aria-label="Buscar dúvida, produto ou seguradora" placeholder="Busque por seca, trator, Allianz...">
+              <button id="limpar-busca" data-acao="limpar-busca" aria-label="Limpar busca" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="exemplos">
+              <button data-acao="buscar-exemplo" data-valor="O que é PSR?">O que é PSR?</button>
+              <button data-acao="buscar-exemplo" data-valor="Seca está coberta?">Seca está coberta?</button>
+              <button data-acao="buscar-exemplo" data-valor="Roubo de trator">Roubo de trator</button>
+              <button data-acao="buscar-exemplo" data-valor="Porteira fechada">Porteira fechada</button>
+              <button data-acao="buscar-exemplo" data-valor="Prazo de aviso">Prazo de aviso</button>
+            </div>
+          </div>
+        </div>
+        <section class="pagina" id="conteudo-inicio"></section>
+      </div>
+
+      <section class="pagina" id="pagina-cotar" hidden></section>
+      <section class="pagina" id="pagina-comparar" hidden></section>
+      <section class="pagina" id="pagina-seguradoras" hidden></section>
+      <section class="pagina" id="pagina-sinistro" hidden></section>
+      <section class="pagina" id="pagina-glossario" hidden></section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <p>Material de estudo, reunido em 16/12/2026 a partir de condições gerais e documentos públicos. Algumas versões são antigas. Antes de vender ou orientar um sinistro, confira a versão citada na apólice e confirme com a seguradora.</p>
+        <details class="creditos">
+          <summary>Créditos das fotos</summary>
+          <ul>
+            <li>Soja e colheita em Rondonópolis (MT): <a href="https://commons.wikimedia.org/wiki/File:Ronodon%C3%B3polis_colheita_soja_%28Roosevelt_Pinheiro%29_28mar09.jpg" target="_blank" rel="noopener">Roosevelt Pinheiro/ABr</a>, CC BY 3.0 BR</li>
+            <li>Gado nelore e pastagem: <a href="https://commons.wikimedia.org/wiki/File:Nelore_cattle_Brasil.jpg" target="_blank" rel="noopener">Carlos Ebert</a>, CC BY 2.0</li>
+            <li>Cana: <a href="https://commons.wikimedia.org/wiki/File:Colheita_mecanizada_da_cana_de_a%C3%A7ucar_-_Mechanized_harvesting_of_sugarcane_-_panoramio.jpg" target="_blank" rel="noopener">Marco Aurélio Esparz… (Panoramio)</a>, CC BY-SA 3.0</li>
+            <li>Café: <a href="https://commons.wikimedia.org/wiki/File:Planta%C3%A7%C3%A3o_de_caf%C3%A9_e_ao_fundo_as_montanhas_de_Minas_Gerais_vista_da_Rodovia_Vicinal_Altin%C3%B3polis-Patroc%C3%ADnio_Paulista-Itirapu%C3%A3%28Rodovia_do_Leite%29_-_panoramio.jpg" target="_blank" rel="noopener">Marco Aurélio Esparz… (Panoramio)</a>, CC BY-SA 3.0</li>
+            <li>Bananal no Projeto Formoso: <a href="https://commons.wikimedia.org/wiki/File:Planta%C3%A7%C3%A3o_de_banana_no_Projeto_Formoso%2C_janeiro_de_2023_%281%29.jpg" target="_blank" rel="noopener">Fronteira</a>, CC BY-SA 4.0</li>
+            <li>Eucalipto em Taubaté (SP): <a href="https://commons.wikimedia.org/wiki/File:Planta%C3%A7%C3%A3o_de_Eucalipto%2C_Parque_do_Itaim_-_Taubat%C3%A9_%28cropped%29.jpg" target="_blank" rel="noopener">Themium</a>, CC0</li>
+            <li>Demais fotos: Unsplash</li>
+          </ul>
+          <p>As fotos foram recortadas.</p>
+        </details>
+        <div class="rodape-fim"><span>Uso interno Parcer</span><img src="img/logo-white.png" alt="PARCER"></div>
+      </div>
+    </footer>
+
+    <nav class="menu menu-celular" aria-label="Seções">
+      <a href="#inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        Dúvidas
+      </a>
+      <a href="#cotar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg>
+        Cotar
+      </a>
+      <a href="#comparar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg>
+        Comparar
+      </a>
+      <a href="#seguradoras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6z"/></svg>
+        Seguradoras
+      </a>
+      <a href="#sinistro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="1.8"><path d="M12 4l9 16H3zM12 10v4M12 17v.1"/></svg>
+        Sinistro
+      </a>
+    </nav>
+    <div class="aviso" id="aviso" role="status"></div>
+
+    <script src="dados/mensagens.js"></script>
+    <script src="dados/produtos.js"></script>
+    <script src="dados/seguradoras.js"></script>
+    <script src="dados/duvidas.js"></script>
+    <script src="dados/casos.js"></script>
+    <script src="dados/sinistro.js"></script>
+    <script src="dados/glossario.js"></script>
+    <script src="js/busca.js"></script>
+    <script src="js/componentes.js"></script>
+    <script src="js/paginas.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

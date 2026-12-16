@@ -1,0 +1,1058 @@
+/*
+ * Estilos próprios de cada página.
+ */
+
+/* ========== Início: abertura e busca ========== */
+
+.abertura {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: var(--marinho);
+  color: #fff;
+}
+
+.abertura > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.abertura .container {
+  padding-block: clamp(56px, 9vw, 120px);
+}
+
+.abertura h1 {
+  max-width: 13em;
+  font-size: clamp(34px, 5vw, 60px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.abertura h1 b {
+  font-weight: 700;
+}
+
+.busca {
+  position: relative;
+  max-width: 680px;
+  margin-top: 26px;
+}
+
+.busca input {
+  width: 100%;
+  padding: 20px 56px 20px 54px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  color: var(--texto);
+  font: inherit;
+  font-size: 17px;
+}
+
+.busca input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.busca > svg {
+  position: absolute;
+  top: 50%;
+  left: 21px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  color: var(--azul);
+}
+
+.busca button {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 50%;
+  color: var(--texto-suave);
+}
+
+.busca button:hover {
+  background: var(--gelo);
+  color: var(--azul);
+}
+
+.busca button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 900px;
+  margin-top: 18px;
+}
+
+.exemplos button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  background: rgba(4, 22, 66, 0.5);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.exemplos button::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ceu);
+  content: '';
+}
+
+.exemplos button:hover {
+  background: #fff;
+  color: var(--marinho);
+}
+
+/* ========== Início: mural de fotos ========== */
+
+.mural {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 168px;
+  gap: 12px;
+}
+
+.mural button,
+.opcoes button {
+  position: relative;
+  overflow: hidden;
+  background: var(--marinho);
+  color: #fff;
+  text-align: left;
+}
+
+.mural img,
+.opcoes img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+
+.mural span,
+.opcoes span {
+  position: absolute;
+  inset: auto 0 0;
+  background: linear-gradient(transparent, var(--sombra-foto));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.mural button {
+  border-radius: 14px;
+}
+
+.mural img {
+  transition: transform 0.35s;
+}
+
+.mural button:hover img {
+  transform: scale(1.04);
+}
+
+.mural span {
+  padding: 34px 16px 13px;
+  font-size: 16px;
+}
+
+.mural button:first-child {
+  grid-area: span 2 / span 2;
+  border-radius: 20px;
+}
+
+.mural button:first-child span {
+  padding: 80px 24px 20px;
+  font-size: 24px;
+}
+
+/* ========== Início: dúvidas ========== */
+
+.duvidas {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: start;
+  gap: 44px;
+  margin-top: 64px;
+}
+
+.duvidas-lateral {
+  position: sticky;
+  top: 100px;
+}
+
+.temas {
+  display: grid;
+}
+
+.temas button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-inline: -14px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  text-align: left;
+}
+
+.temas i {
+  color: var(--texto-suave);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.temas button:hover {
+  background: var(--fundo-suave);
+}
+
+.temas button[aria-pressed='true'] {
+  background: var(--gelo);
+  color: var(--azul);
+  font-weight: 600;
+}
+
+/* ========== Onde cotar ========== */
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.opcoes button {
+  height: 104px;
+  border-radius: 12px;
+}
+
+.opcoes button[aria-pressed='true'] {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.opcoes span {
+  padding: 34px 9px 8px;
+  font-size: 13px;
+}
+
+.destaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  overflow: hidden;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: var(--marinho);
+  color: #fff;
+}
+
+.destaque > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+}
+
+.destaque img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+
+.destaque h3 {
+  font-size: clamp(26px, 3.4vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.destaque p {
+  max-width: 70ch;
+  margin-top: 8px;
+  font-size: 16.5px;
+}
+
+.caso {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+  gap: 16px;
+}
+
+.caso-mensagem {
+  grid-column: 1 / -1;
+}
+
+.onde-cotar {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.onde-cotar button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.onde-cotar button:hover {
+  border-color: var(--linha-azul);
+  background: var(--gelo);
+}
+
+.onde-cotar b {
+  flex: 1;
+  font-weight: 600;
+}
+
+.onde-cotar span {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.observacao {
+  margin: 16px 0;
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+.perguntas {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 14px;
+  list-style: none;
+}
+
+.perguntas label {
+  display: flex;
+  gap: 12px;
+  padding: 9px 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.perguntas input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--azul);
+}
+
+.perguntas input:checked + span {
+  color: var(--texto-suave);
+  text-decoration: line-through;
+}
+
+/* ========== Comparar ========== */
+
+.seletor {
+  margin-bottom: 18px;
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+}
+
+.seletor summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px 20px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.seletor summary::-webkit-details-marker {
+  display: none;
+}
+
+.seletor summary::after {
+  color: var(--azul);
+  content: 'Trocar';
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.seletor[open] summary::after {
+  content: 'Fechar';
+}
+
+.seletor b {
+  display: block;
+  font-weight: 600;
+}
+
+.seletor small {
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.seletor-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 20px 20px;
+}
+
+.tabela-area {
+  overflow-x: auto;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14.5px;
+}
+
+.tabela th,
+.tabela td {
+  min-width: 210px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--linha);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabela tr > :first-child {
+  width: 150px;
+  min-width: 130px;
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.tabela thead th {
+  border-top: 0;
+  background: var(--marinho);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tabela thead small {
+  display: block;
+  color: var(--ceu);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.tabela ul {
+  padding-left: 16px;
+}
+
+.tabela li {
+  margin-bottom: 5px;
+}
+
+/* ========== Seguradoras ========== */
+
+.seguradoras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.seguradora {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  text-align: left;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+
+.seguradora:hover {
+  box-shadow: 0 14px 34px rgba(4, 22, 63, 0.1);
+  transform: translateY(-3px);
+}
+
+.seguradora h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.seguradora p {
+  color: var(--texto-suave);
+  font-size: 14.5px;
+}
+
+.fatia {
+  display: grid;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--texto-suave);
+  font-size: 13px;
+}
+
+.fatia b {
+  color: var(--texto);
+}
+
+.barra {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--gelo);
+}
+
+.barra i {
+  display: block;
+  height: 100%;
+  background: var(--azul);
+}
+
+/* ========== Sinistro ========== */
+
+.passos {
+  margin-bottom: 16px;
+  border: 1px solid var(--linha);
+  border-radius: 20px;
+  list-style: none;
+}
+
+.passos li {
+  display: flex;
+  gap: 18px;
+  padding: 18px 24px;
+}
+
+.passos li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.passos i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.passos b {
+  font-weight: 600;
+}
+
+.passos p {
+  color: var(--texto-suave);
+  font-size: 14.5px;
+}
+
+/* ========== Glossário ========== */
+
+.glossario {
+  columns: 2;
+  column-gap: 40px;
+}
+
+.glossario div {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--linha);
+  break-inside: avoid;
+}
+
+.glossario dt {
+  font-weight: 600;
+}
+
+.glossario dd {
+  color: var(--texto-suave);
+  font-size: 14.5px;
+}
+
+/* ========== Tablet deitado ========== */
+
+@media (max-width: 1100px) {
+  .abertura .container {
+    padding-block: 84px 80px;
+    text-align: center;
+  }
+
+  .abertura h1,
+  .busca,
+  .exemplos {
+    margin-inline: auto;
+  }
+
+  .busca {
+    margin-top: 32px;
+  }
+
+  .exemplos {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  /* Durante a busca, só o campo fica à vista, preso no topo. */
+  .buscando .abertura {
+    position: sticky;
+    top: var(--altura-topo);
+    z-index: 10;
+  }
+
+  .buscando .abertura > img,
+  .buscando h1,
+  .buscando .exemplos {
+    display: none;
+  }
+
+  .buscando .abertura .container {
+    padding-block: 12px;
+  }
+
+  .buscando .busca {
+    margin-top: 0;
+  }
+
+  .buscando .busca input {
+    padding-block: 13px;
+    box-shadow: none;
+  }
+
+  .buscando .pagina {
+    margin-top: 32px;
+  }
+
+  .mural {
+    grid-auto-rows: 170px;
+    gap: 16px;
+  }
+
+  .mural span,
+  .opcoes span {
+    text-align: center;
+  }
+
+  /* As dúvidas ocupam a largura toda, sobre fundo claro. */
+  .duvidas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin: 64px calc(50% - 50vw) 0;
+    padding: 60px max(var(--margem-lateral), calc(50vw - 380px)) 68px;
+    background: var(--fundo-suave);
+  }
+
+  main.container:has(#pagina-inicio:not([hidden]) .duvidas) {
+    padding-bottom: 0;
+  }
+
+  main.container:has(#pagina-inicio:not([hidden]) .duvidas) + .rodape {
+    margin-top: 0;
+  }
+
+  .duvidas-lateral {
+    position: static;
+  }
+
+  .temas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .temas button {
+    margin: 0;
+    border: 1px solid var(--linha);
+    background: #fff;
+  }
+
+  .temas button[aria-pressed='true'] {
+    border-color: var(--azul);
+    background: var(--azul);
+    color: #fff;
+  }
+
+  .temas button[aria-pressed='true'] i {
+    color: #fff;
+  }
+
+  .opcoes {
+    gap: 12px;
+    margin: 24px 0;
+    padding-block: 8px;
+  }
+
+  .destaque {
+    margin-bottom: 28px;
+  }
+
+  .destaque > div {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .caso {
+    gap: 28px;
+  }
+
+  .onde-cotar {
+    gap: 12px;
+  }
+
+  .onde-cotar button {
+    min-height: 58px;
+  }
+
+  .observacao {
+    margin: 22px 0;
+    text-align: center;
+  }
+
+  .perguntas {
+    gap: 8px;
+  }
+
+  .seletor {
+    margin-bottom: 28px;
+  }
+
+  .seguradoras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .seguradora {
+    padding: 24px;
+    text-align: center;
+  }
+
+  .passos {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 28px;
+    border: 0;
+  }
+
+  .passos li,
+  .passos li + li {
+    padding: 22px 24px;
+    border: 1px solid var(--linha);
+    border-radius: 16px;
+  }
+
+  .passos + .botao {
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    min-height: 52px;
+    margin-inline: auto;
+    font-size: 15px;
+  }
+
+  .cartao-glossario {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .glossario {
+    columns: 1;
+  }
+
+  .glossario div {
+    padding-block: 16px;
+  }
+}
+
+/* ========== Tablet em pé ========== */
+
+@media (max-width: 860px) {
+  .abertura h1 {
+    font-size: 46px;
+  }
+
+  .busca input {
+    padding: 16px 50px 16px 46px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  .busca > svg {
+    left: 16px;
+  }
+
+  .mural {
+    grid-auto-rows: 140px;
+  }
+
+  .mural span {
+    padding: 30px 9px 9px;
+    font-size: 14px;
+  }
+
+  .mural button:first-child {
+    border-radius: 18px;
+  }
+
+  .mural button:first-child span {
+    padding: 60px 16px 18px;
+    font-size: 21px;
+  }
+
+  /* As opções rolam para o lado, até a borda da tela. */
+  .opcoes {
+    grid-template-columns: repeat(9, 124px);
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--margem-lateral));
+    padding-inline: var(--margem-lateral);
+    scrollbar-width: none;
+  }
+
+  .destaque {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+
+  .destaque img {
+    order: -1;
+    height: 280px;
+  }
+
+  .destaque > div {
+    padding: 18px 18px 20px;
+  }
+
+  .destaque h3 {
+    font-size: 23px;
+  }
+
+  .destaque p {
+    font-size: 15.5px;
+  }
+
+  .caso {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .perguntas label {
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 0;
+  }
+
+  .perguntas input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+  }
+
+  .seletor summary {
+    padding-inline: 16px;
+  }
+
+  .seletor-opcoes {
+    padding: 4px 14px 16px;
+  }
+
+  .seletor-opcoes .filtro {
+    width: 100%;
+    padding-block: 8px;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  /* A tabela vira uma lista: um tema por vez, uma seguradora embaixo da outra. */
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela th,
+  .tabela td {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+
+  .tabela thead {
+    display: none;
+  }
+
+  .tabela tbody th:first-child {
+    width: auto;
+    padding: 11px 16px;
+    border-top: 0;
+    background: var(--marinho);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .tabela td {
+    padding: 13px 16px;
+    font-size: 15px;
+  }
+
+  .tabela th + td {
+    border-top: 0;
+  }
+
+  .tabela td::before {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--azul);
+    content: attr(data-seguradora);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .seguradora {
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .seguradora h3 {
+    font-size: 17px;
+  }
+
+  .passos li,
+  .passos li + li {
+    gap: 14px;
+  }
+}
+
+/* ========== Celular ========== */
+
+@media (max-width: 600px) {
+  .abertura .container {
+    padding-block: 48px 46px;
+  }
+
+  .abertura h1 {
+    font-size: 33px;
+  }
+
+  .busca {
+    margin-top: 26px;
+  }
+
+  .exemplos {
+    margin-top: 20px;
+  }
+
+  .exemplos button {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+
+  .mural {
+    grid-template-rows: 160px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 126px;
+    gap: 12px;
+  }
+
+  .mural span {
+    padding: 34px 8px 12px;
+    font-size: 14.5px;
+  }
+
+  .mural button:first-child {
+    grid-area: span 1 / span 2;
+    border-radius: 14px;
+  }
+
+  .mural button:first-child img {
+    object-position: 50% 35%;
+  }
+
+  .mural button:first-child span {
+    padding: 44px 12px 15px;
+    font-size: 18px;
+  }
+
+  .duvidas {
+    margin-top: 52px;
+    padding-block: 48px 56px;
+  }
+
+  .temas {
+    gap: 8px;
+  }
+
+  .temas button {
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .opcoes {
+    grid-template-columns: repeat(9, 112px);
+  }
+
+  .opcoes button {
+    height: 96px;
+  }
+
+  .destaque img {
+    height: 190px;
+  }
+
+  .destaque > div {
+    padding: 24px 20px 26px;
+  }
+
+  .seguradoras {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .passos li,
+  .passos li + li {
+    padding: 20px 18px;
+  }
+}
